@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Giao dich')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main>
+  <div class="card">
+    <h1>Giao dich <span th:text="${t.id}"></span></h1>
+    <table>
+      <tr><th>Tu</th><td th:text="${t.from}"></td></tr>
+      <tr><th>Den</th><td th:text="${t.to}"></td></tr>
+      <tr><th>So tien</th><td th:text="${t.amount}"></td></tr>
+      <tr><th>Phi</th><td th:text="${t.fee}"></td></tr>
+      <tr><th>Trang thai</th><td th:text="${t.status}"></td></tr>
+      <tr><th>Thoi gian</th><td th:text="${t.time}"></td></tr>
+      <tr><th>Ghi chu</th><td th:utext="${t.memo}"></td></tr>
+    </table>
+    <h2>Bien nhan</h2>
+    <p th:utext="${receipt}"></p>
+  </div>
+</main>
+</body>
+</html>

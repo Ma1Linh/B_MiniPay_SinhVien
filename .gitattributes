@@ -1,0 +1,8 @@
+# Chuẩn hóa xuống dòng: script shell phải là LF, script Windows là CRLF; mã nguồn LF để test/diff ổn định trên mọi hệ điều hành.
+* text=auto eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.png binary
+*.jar binary

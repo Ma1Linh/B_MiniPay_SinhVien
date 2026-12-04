@@ -1,0 +1,101 @@
+MiniPay v0 - Baseline Test Measurement (Lab 1)
+===============================================
+Command : mvn -q test (starter)
+Tag     : v0 (commit c692f75)
+Date    : 2026-12-04
+Runtime : JDK 17.0.21.1, Apache Maven 3.9.16
+
+Summary
+-------
+Tests run : 53
+Passed    : 9
+Failures  : 42
+Errors    : 2
+Skipped   : 0
+Total Red : 44 (42 Failures + 2 Errors)
+
+Breakdown by Test Class
+-----------------------
+vn.phenikaa.minipay.SmokeTest              : total=3,  pass=3, fail=0, err=0
+vn.phenikaa.minipay.ArchitectureRulesTest  : total=2,  pass=2, fail=0, err=0
+vn.phenikaa.minipay.Lab3InputTest          : total=4,  pass=0, fail=3, err=1
+vn.phenikaa.minipay.Lab4InjectionH2Test    : total=4,  pass=0, fail=3, err=1
+vn.phenikaa.minipay.Lab5AccessTest         : total=6,  pass=0, fail=6, err=0
+vn.phenikaa.minipay.Lab6RaceH2Test         : total=6,  pass=1, fail=5, err=0
+vn.phenikaa.minipay.Lab6RaceTest           : total=6,  pass=2, fail=4, err=0
+vn.phenikaa.minipay.Lab7MoneyAndDataTest   : total=10, pass=1, fail=9, err=0
+vn.phenikaa.minipay.Lab8PropertyTest       : total=5,  pass=0, fail=5, err=0
+vn.phenikaa.minipay.WebCookieTest          : total=1,  pass=0, fail=1, err=0
+vn.phenikaa.minipay.WebSecurityTest        : total=6,  pass=0, fail=6, err=0
+
+Red Tests (44 total)
+--------------------
+[Lab3InputTest] (3 Failures, 1 Error)
+- [FAILURE] Lab3InputTest.v01_logLinesCannotBeForged: audit line chua xuong dong: 2023-11-14T22:13:20Z login_failed user=evil\n2026-01-01T00:00:00Z login user=admin ==> expected: <false> but was: <true>
+- [FAILURE] Lab3InputTest.v02_exportRejectsPathTraversal: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+- [ERROR]   Lab3InputTest.v03_receiptTemplateIsNotAFormatString: IllegalFormatConversionException: d != java.lang.String
+- [FAILURE] Lab3InputTest.v04_parametersAreValidated: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+
+[Lab4InjectionH2Test] (3 Failures, 1 Error)
+- [FAILURE] Lab4InjectionH2Test.v05_historySearchCannotLeakOtherUsersRows: khong duoc ro ri du lieu voi tu khoa: ' OR 1=1 -- ==> expected: <true> but was: <false>
+- [FAILURE] Lab4InjectionH2Test.v05_likeWildcardsAreLiteral: % chi khop ky tu % that ==> expected: <1> but was: <2>
+- [FAILURE] Lab4InjectionH2Test.v05_loginLookupIsParameterized: khong duoc khop: ' OR '1'='1 ==> expected: <true> but was: <false>
+- [ERROR]   Lab4InjectionH2Test.v05_stackedStatementsDoNotRun: DataAccessFailure: data access failure
+
+[Lab5AccessTest] (6 Failures)
+- [FAILURE] Lab5AccessTest.v07_loginErrorsDoNotRevealWhichPartWasWrong: expected: <wrong password> but was: <unknown user>
+- [FAILURE] Lab5AccessTest.v07_passwordPolicyAndLockout: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+- [FAILURE] Lab5AccessTest.v07_passwordsAreSaltedSlowHashes: dinh dang pbkdf2$iter$salt$hash ==> expected: <true> but was: <false>
+- [FAILURE] Lab5AccessTest.v08_onlyPartiesCanViewTransaction: Expected vn.phenikaa.minipay.service.ServiceException.NotFound to be thrown, but nothing was thrown.
+- [FAILURE] Lab5AccessTest.v11_roleChecksAreEnforcedInServices: Expected vn.phenikaa.minipay.service.ServiceException.Forbidden to be thrown, but nothing was thrown.
+- [FAILURE] Lab5AccessTest.v11_systemAccountCannotLogInAndAdminHasNoDefaultPassword: khong co mat khau mac dinh co dinh ==> Expected vn.phenikaa.minipay.service.ServiceException to be thrown, but nothing was thrown.
+
+[Lab6RaceH2Test] (5 Failures)
+- [FAILURE] Lab6RaceH2Test.crossTransfersDoNotDeadlock: expected: <true> but was: <false>
+- [FAILURE] Lab6RaceH2Test.v12_concurrentTransfersCannotOverdraw: chi 9 lenh duoc thanh cong ==> expected: <9> but was: <20>
+- [FAILURE] Lab6RaceH2Test.v13_depositIsIdempotentToo: expected: <105000> but was: <110000>
+- [FAILURE] Lab6RaceH2Test.v13_duplicateRequestIsIdempotent: expected: <2> but was: <3>
+- [FAILURE] Lab6RaceH2Test.v13_pendingTransactionIsDecidedOnce: chi mot lan duyet thanh cong ==> expected: <1> but was: <6>
+
+[Lab6RaceTest] (4 Failures)
+- [FAILURE] Lab6RaceTest.v12_concurrentTransfersCannotOverdraw: chi 9 lenh duoc thanh cong ==> expected: <9> but was: <20>
+- [FAILURE] Lab6RaceTest.v13_depositIsIdempotentToo: expected: <105000> but was: <110000>
+- [FAILURE] Lab6RaceTest.v13_duplicateRequestIsIdempotent: expected: <2> but was: <3>
+- [FAILURE] Lab6RaceTest.v13_pendingTransactionIsDecidedOnce: chi mot lan duyet thanh cong ==> expected: <1> but was: <6>
+
+[Lab7MoneyAndDataTest] (9 Failures)
+- [FAILURE] Lab7MoneyAndDataTest.v14_amountsAreValidatedStrictly: phai tu choi: '-100' ==> Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+- [FAILURE] Lab7MoneyAndDataTest.v14_depositLimitsAndOverflow: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+- [FAILURE] Lab7MoneyAndDataTest.v14_negativeAmountCannotStealMoney: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+- [FAILURE] Lab7MoneyAndDataTest.v15_feeRoundsUpAndNeverZero: expected: <1> but was: <0>
+- [FAILURE] Lab7MoneyAndDataTest.v15_microTransfersStillPayFee: moi lenh nho van phai nop phi toi thieu 1 dong ==> expected: <10> but was: <0>
+- [FAILURE] Lab7MoneyAndDataTest.v16_legacyDeserializationRejectsUnexpectedClasses: Expected java.io.IOException to be thrown, but nothing was thrown.
+- [FAILURE] Lab7MoneyAndDataTest.v16_legacyFormatIsDisabledByDefault: Expected vn.phenikaa.minipay.service.ServiceException.Forbidden to be thrown, but nothing was thrown.
+- [FAILURE] Lab7MoneyAndDataTest.v16_plainTextBackupRoundTrip: expected: <true> but was: <false>
+- [FAILURE] Lab7MoneyAndDataTest.v17_csvCellsCannotCarryFormulas: cong thuc phai bi vo hieu hoa bang dau ' ==> expected: <true> but was: <false>
+
+[Lab8PropertyTest] (5 Failures)
+- [FAILURE] Lab8PropertyTest.csvCellNeverStartsWithFormulaCharacter: cong thuc con sot: "               =       ab\r'\n,@" ==> expected: <false> but was: <true>
+- [FAILURE] Lab8PropertyTest.feeProperties: lam tron len: phi >= 0.5% so tien ==> expected: <true> but was: <false>
+- [FAILURE] Lab8PropertyTest.moneyParseNeverThrowsAnythingButIllegalArgument: ngoai mien: 0 ==> expected: <true> but was: <false>
+- [FAILURE] Lab8PropertyTest.randomOperationsConserveMoneyAndNeverGoNegative: bao toan tien (seed 1) ==> expected: <260467168> but was: <374801865>
+- [FAILURE] Lab8PropertyTest.sanitizeNeverLeavesControlCharacters: con ky tu dieu khien ==> expected: <false> but was: <true>
+
+[WebCookieTest] (1 Failure)
+- [FAILURE] WebCookieTest.v10_sessionCookieIsHttpOnlyAndSameSiteStrict: phai co Set-Cookie ==> expected: not <null>
+
+[WebSecurityTest] (6 Failures)
+- [FAILURE] WebSecurityTest.v06_userContentIsHtmlEscaped: ghi chu phai duoc ma hoa ==> expected: <false> but was: <true>
+- [FAILURE] WebSecurityTest.v08_otherMembersTransactionLooksNonexistent: Status expected:<404> but was:<200>
+- [FAILURE] WebSecurityTest.v09_postWithoutCsrfTokenIsRejected: Status expected:<403> but was:<302>
+- [FAILURE] WebSecurityTest.v10_securityHeadersAndDefaultDeny: expected: not <null>
+- [FAILURE] WebSecurityTest.v11_adminAreaIsForbiddenForMembers: Status expected:<403> but was:<200>
+- [FAILURE] WebSecurityTest.v18_errorsDoNotLeakInternals: khong lo chi tiet noi bo ==> expected: <false> but was: <true>
+
+Passing Tests in v0 (9 total)
+----------------------------
+- SmokeTest (3/3 passed)
+- ArchitectureRulesTest (2/2 passed)
+- Lab6RaceTest: 2/6 passed
+- Lab6RaceH2Test: 1/6 passed
+- Lab7MoneyAndDataTest: 1/10 passed

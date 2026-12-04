@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title} + ' - MiniPay'">MiniPay</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="nav" th:fragment="nav">
+  <a class="brand" th:href="@{/}">MiniPay</a>
+  <th:block sec:authorize="hasRole('MEMBER')">
+    <a th:href="@{/}">Vi</a>
+    <a th:href="@{/transfer}">Chuyen tien</a>
+    <a th:href="@{/history}">Lich su</a>
+    <a th:href="@{/export}">Xuat sao ke</a>
+  </th:block>
+  <th:block sec:authorize="hasRole('ADMIN')"><a th:href="@{/admin}">Quan tri</a></th:block>
+  <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post"><button type="submit">Dang xuat</button></form>
+</header>
+<div th:fragment="flash">
+  <div class="flash-ok" th:if="${msg}" th:text="${msg}"></div>
+  <div class="flash-err" th:if="${error}" th:text="${error}"></div>
+</div>
+</body>
+</html>

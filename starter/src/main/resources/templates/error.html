@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Loi')}"></head>
+<body>
+<header class="nav"><a class="brand" th:href="@{/}">MiniPay</a></header>
+<main>
+  <div class="card">
+    <h1>Loi <span th:text="${status}">500</span></h1>
+    <p th:utext="${message}">Loi he thong</p>
+    <a class="btn" th:href="@{/}">Ve trang chu</a>
+  </div>
+</main>
+</body>
+</html>

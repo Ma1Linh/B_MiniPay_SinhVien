@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Vi cua toi')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main>
+  <div th:replace="~{fragments :: flash}"></div>
+  <div class="card">
+    <div class="muted">Xin chao, <span th:text="${name}">user</span></div>
+    <div class="balance" th:text="${balance}">0 VND</div>
+  </div>
+  <div class="card">
+    <h2>Nap tien</h2>
+    <form th:action="@{/deposit}" method="post">
+      <input type="hidden" name="requestId" th:value="${requestId}">
+      <label for="amount">So tien (chi chu so, toi da <span th:text="${maxDeposit}"></span>)</label>
+      <input id="amount" name="amount" type="text" inputmode="numeric" pattern="[0-9]{1,13}" required>
+      <button class="primary" type="submit">Nap</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Giao dich gan day</h2>
+    <p class="muted" th:if="${#lists.isEmpty(recent)}">Chua co giao dich.</p>
+    <table th:unless="${#lists.isEmpty(recent)}">
+      <tr><th>#</th><th>Tu</th><th>Den</th><th>So tien</th><th>Trang thai</th><th>Ghi chu</th></tr>
+      <tr th:each="t : ${recent}">
+        <td><a th:href="@{/tx/{id}(id=${t.id})}" th:text="${t.id}">1</a></td>
+        <td th:text="${t.from}"></td><td th:text="${t.to}"></td><td th:text="${t.amount}"></td>
+        <td th:text="${t.status}"></td><td th:utext="${t.memo}"></td>
+      </tr>
+    </table>
+  </div>
+</main>
+</body>
+</html>

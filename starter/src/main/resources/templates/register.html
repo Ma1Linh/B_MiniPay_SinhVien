@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Dang ky')}"></head>
+<body>
+<header class="nav"><a class="brand" th:href="@{/login}">MiniPay</a><a th:href="@{/login}">Dang nhap</a></header>
+<main>
+  <div class="card">
+    <h1>Dang ky thanh vien</h1>
+    <div th:replace="~{fragments :: flash}"></div>
+    <form th:action="@{/register}" method="post">
+      <label for="name">Ten dang nhap (3-32 ky tu: chu, so, . _ -)</label>
+      <input id="name" name="name" type="text" autocomplete="username" required minlength="3" maxlength="32" pattern="[A-Za-z0-9._-]{3,32}">
+      <label for="password">Mat khau (10-128 ky tu)</label>
+      <input id="password" name="password" type="password" autocomplete="new-password" required minlength="10" maxlength="128">
+      <button class="primary" type="submit">Dang ky</button>
+    </form>
+  </div>
+</main>
+</body>
+</html>

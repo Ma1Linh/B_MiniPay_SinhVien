@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Lich su')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main>
+  <div class="card">
+    <h1>Lich su giao dich</h1>
+    <form th:action="@{/history}" method="get" class="row">
+      <input type="text" name="q" th:value="${q}" maxlength="64" placeholder="Tim theo ghi chu">
+      <button class="primary" type="submit">Tim</button>
+    </form>
+    <p class="muted" th:if="${!#strings.isEmpty(q)}">Ket qua cho: <b th:utext="${q}"></b></p>
+    <table>
+      <tr><th>#</th><th>Thoi gian</th><th>Tu</th><th>Den</th><th>So tien</th><th>Phi</th><th>Trang thai</th><th>Ghi chu</th></tr>
+      <tr th:each="t : ${rows}">
+        <td><a th:href="@{/tx/{id}(id=${t.id})}" th:text="${t.id}">1</a></td>
+        <td th:text="${t.time}"></td><td th:text="${t.from}"></td><td th:text="${t.to}"></td>
+        <td th:text="${t.amount}"></td><td th:text="${t.fee}"></td><td th:text="${t.status}"></td><td th:utext="${t.memo}"></td>
+      </tr>
+    </table>
+    <div class="row">
+      <a class="btn" th:if="${page > 0}" th:href="@{/history(q=${q},page=${page - 1})}">Trang truoc</a>
+      <a class="btn" th:if="${hasNext}" th:href="@{/history(q=${q},page=${page + 1})}">Trang sau</a>
+    </div>
+  </div>
+</main>
+</body>
+</html>

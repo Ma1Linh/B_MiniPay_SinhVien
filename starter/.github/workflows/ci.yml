@@ -1,0 +1,14 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17', cache: maven }
+      - name: Test (nhóm nâng lên mvn -B verify ở Lab 8)
+        run: mvn -B test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: reports, path: target/surefire-reports }

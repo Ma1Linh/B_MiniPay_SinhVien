@@ -1,0 +1,8 @@
+target/
+data/
+exports/
+*.mv.db
+*.trace.db
+.idea/
+*.iml
+.env

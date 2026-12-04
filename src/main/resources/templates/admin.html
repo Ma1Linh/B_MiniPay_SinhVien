@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Quan tri')}"></head>
+<body>
+<header th:replace="~{fragments :: nav}"></header>
+<main>
+  <div th:replace="~{fragments :: flash}"></div>
+  <div class="card">
+    <h1>Giao dich cho duyet</h1>
+    <p class="muted" th:if="${#lists.isEmpty(pending)}">Khong co giao dich cho duyet.</p>
+    <table th:unless="${#lists.isEmpty(pending)}">
+      <tr><th>#</th><th>Tu</th><th>Den</th><th>So tien</th><th>Ghi chu</th><th></th></tr>
+      <tr th:each="t : ${pending}">
+        <td th:text="${t.id}"></td><td th:text="${t.from}"></td><td th:text="${t.to}"></td>
+        <td th:text="${t.amount}"></td><td th:utext="${t.memo}"></td>
+        <td class="row">
+          <form th:action="@{/admin/approve/{id}(id=${t.id})}" method="post"><button class="ok" type="submit">Duyet</button></form>
+          <form th:action="@{/admin/reject/{id}(id=${t.id})}" method="post"><button class="danger" type="submit">Tu choi</button></form>
+        </td>
+      </tr>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Thanh vien</h2>
+    <table><tr><th>#</th><th>Ten</th><th>Vai tro</th></tr>
+      <tr th:each="u : ${users}"><td th:text="${u.id}"></td><td th:text="${u.name}"></td><td th:text="${u.role}"></td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Sao luu</h2>
+    <a class="btn" th:href="@{/admin/backup}">Tai ban sao luu</a>
+    <form th:action="@{/admin/restore}" method="post" enctype="multipart/form-data">
+      <label for="file">Tai len tep sao luu de nhap</label>
+      <input id="file" name="file" type="file">
+      <button class="primary" type="submit">Nhap</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Nhat ky kiem toan (100 dong cuoi)</h2>
+    <div class="log"><div th:each="l : ${audit}" th:utext="${l}"></div></div>
+  </div>
+</main>
+</body>
+</html>

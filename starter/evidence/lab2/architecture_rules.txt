@@ -1,0 +1,17 @@
+Lab 2 — ArchitectureRulesTest
+Date: 2026-12-14
+Working directory: starter/
+Command: mvn -q -Dtest=ArchitectureRulesTest test
+
+Result: PASS (exit code 0)
+Tests run: 3
+Failures: 0
+Errors: 0
+Skipped: 0
+
+Rules checked:
+- core layers do not depend on Spring or web
+- only store layer touches JDBC (except SQLException type references)
+- Java serialization APIs are isolated to BackupService
+
+Source: target/surefire-reports/vn.phenikaa.minipay.ArchitectureRulesTest.txt

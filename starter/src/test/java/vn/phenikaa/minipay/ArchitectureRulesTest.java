@@ -35,4 +35,18 @@ class ArchitectureRulesTest {
             }
         }
     }
+
+    /** Team rule: keep Java serialization isolated so the legacy backup format can be replaced in one place. */
+    @Test void javaSerializationIsConfinedToBackupService() throws IOException {
+        Path root = Path.of("src/main/java/vn/phenikaa/minipay");
+        try (Stream<Path> s = Files.walk(root)) {
+            for (Path p : s.filter(x -> x.toString().endsWith(".java")).toList()) {
+                if (p.endsWith(Path.of("service", "BackupService.java"))) continue;
+                String src = Files.readString(p);
+                assertFalse(src.contains("ObjectInputStream") || src.contains("ObjectOutputStream")
+                        || src.contains("implements Serializable") || src.contains("import java.io.Serializable;"),
+                        p + " must not use Java serialization outside BackupService");
+            }
+        }
+    }
 }

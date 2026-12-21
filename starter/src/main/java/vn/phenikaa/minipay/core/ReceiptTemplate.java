@@ -1,13 +1,25 @@
 package vn.phenikaa.minipay.core;
 
 import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/** v0 — V03 (CWE-134): mẫu do người dùng nhập được dùng trực tiếp làm chuỗi định dạng của String.format. */
+/** v1 — V03 (CWE-134): mẫu người dùng chỉ được thay các chỗ trống cố định, không đi qua String.format. */
 public final class ReceiptTemplate {
     private ReceiptTemplate() { }
-    public static final String DEFAULT = "Giao dich %s: %s -> %s, so tien %s";   // thứ tự đối số: id, from, to, amount
+    public static final String DEFAULT = "Giao dich ${id}: ${from} -> ${to}, so tien ${amount}";
+
+    private static final Pattern SLOT = Pattern.compile("\\$\\{(from|to|amount|id)}");
 
     public static String render(String template, Map<String, String> values) {
-        return String.format(template, values.get("id"), values.get("from"), values.get("to"), values.get("amount"));   // V03
+        String t = Validators.canonical(template, 200, false);
+        Matcher m = SLOT.matcher(t);
+        StringBuilder sb = new StringBuilder();
+        while (m.find()) {
+            String v = values.get(m.group(1));
+            m.appendReplacement(sb, Matcher.quoteReplacement(v == null ? "" : v));
+        }
+        m.appendTail(sb);
+        return sb.toString();
     }
 }

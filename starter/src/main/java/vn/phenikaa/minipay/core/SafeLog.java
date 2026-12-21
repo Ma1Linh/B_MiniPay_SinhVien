@@ -1,17 +1,34 @@
 package vn.phenikaa.minipay.core;
 
-/** v0 — V01 (CWE-117): ghi nhật ký nguyên văn dữ liệu người dùng, ký tự xuống dòng giả mạo được dòng log. */
+/** v1 — V01 (CWE-117): mọi dữ liệu ghi vào log đều qua sanitize; tên sự kiện cố định + cặp khóa=giá trị. */
 public final class SafeLog {
     private SafeLog() { }
     private static final System.Logger LOG = System.getLogger("minipay");
+    private static final int MAX = 200;
 
-    public static String sanitize(String s) { return String.valueOf(s); }   // V01: không làm sạch
-
-    public static String event(String name, Object... kv) {
-        StringBuilder b = new StringBuilder(name);
-        for (int i = 0; i + 1 < kv.length; i += 2) b.append(' ').append(kv[i]).append('=').append(kv[i + 1]);   // V01
+    public static String sanitize(String s) {
+        if (s == null) return "null";
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c == '\n') b.append("\\n");
+            else if (c == '\r') b.append("\\r");
+            else if (c == '\t') b.append("\\t");
+            else if (Character.isISOControl(c) || Character.getType(c) == Character.FORMAT)
+                b.append(String.format("\\u%04x", (int) c));
+            else b.append(c);
+            if (b.length() >= MAX) { b.setLength(MAX); break; }
+        }
         return b.toString();
     }
 
-    public static void info(String line) { LOG.log(System.Logger.Level.INFO, line); }
+    public static String event(String name, Object... kv) {
+        StringBuilder b = new StringBuilder(sanitize(name));
+        for (int i = 0; i + 1 < kv.length; i += 2)
+            b.append(' ').append(sanitize(String.valueOf(kv[i])))
+             .append('=').append(sanitize(String.valueOf(kv[i + 1])));
+        return b.toString();
+    }
+
+    public static void info(String line) { LOG.log(System.Logger.Level.INFO, sanitize(line)); }
 }

@@ -44,6 +44,7 @@ public class LedgerService {
     }
 
     public Tx transfer(User actor, String toName, String amountStr, String memo, String requestId) {
+        String cleanMemo = Validators.memo(memo);
         long amount = Money.parse(amountStr);                                       // V14: số âm = ăn cắp tiền
         long fee = Money.fee(amount);                                               // V15
         long total = amount + fee;
@@ -54,7 +55,7 @@ public class LedgerService {
         if (f.balance() < total) throw new ServiceException.Insufficient();         // V12: kiểm tra ...
         simulateLatency();
         boolean needsApproval = amount >= APPROVAL_THRESHOLD;
-        Tx saved = repo.insertTx(new Tx(0, from.id(), to.id(), amount, fee, memo == null ? "" : memo,
+        Tx saved = repo.insertTx(new Tx(0, from.id(), to.id(), amount, fee, cleanMemo,
                 needsApproval ? TxStatus.PENDING : TxStatus.COMPLETED, clock.millis(), null));   // V13: bỏ requestId
         repo.setBalance(from.id(), f.balance() - total);                            // V12: ... rồi mới ghi, từ giá trị cũ (mất cập nhật)
         if (!needsApproval) {

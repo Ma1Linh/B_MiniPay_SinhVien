@@ -1,0 +1,11 @@
+Command (run from starter/): mvn -q -Dtest=Lab3InputTest test
+Result: PASS
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+
+Baseline v0 command (run from an isolated git archive at HEAD): mvn -q -Dtest=Lab3InputTest test
+Result: FAIL
+Tests run: 4, Failures: 3, Errors: 1, Skipped: 0
+Full baseline output: lab3-v0-test.log
+
+Full suite command: mvn -q test
+Result: FAIL / did not complete naturally. Lab 3 remained green. Existing failures were reported in Lab4InjectionH2Test, Lab5AccessTest, Lab6RaceTest, Lab6RaceH2Test, Lab7MoneyAndDataTest, Lab8PropertyTest, WebSecurityTest and WebCookieTest.

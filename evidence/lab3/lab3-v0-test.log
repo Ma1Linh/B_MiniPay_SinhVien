@@ -1,0 +1,72 @@
+The system cannot find the file C:\Users\chaul\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#sandbox.{aef7a56d-82b2-43df-87af-e4a166ba36d5}\Temp\minipay-lab3-v0-baseline\starter\.mvn\jvm.config.
+[ERROR] Tests run: 4, Failures: 3, Errors: 1, Skipped: 0, Time elapsed: 0.244 s <<< FAILURE! -- in vn.phenikaa.minipay.Lab3InputTest
+[ERROR] vn.phenikaa.minipay.Lab3InputTest.v01_logLinesCannotBeForged -- Time elapsed: 0.165 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+audit line chua xuong dong: 2023-11-14T22:13:20Z login_failed user=evil
+2026-01-01T00:00:00Z login user=admin ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+	at vn.phenikaa.minipay.Lab3InputTest.v01_logLinesCannotBeForged(Lab3InputTest.java:27)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[ERROR] vn.phenikaa.minipay.Lab3InputTest.v04_parametersAreValidated -- Time elapsed: 0.013 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at vn.phenikaa.minipay.Lab3InputTest.v04_parametersAreValidated(Lab3InputTest.java:56)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[ERROR] vn.phenikaa.minipay.Lab3InputTest.v03_receiptTemplateIsNotAFormatString -- Time elapsed: 0.011 s <<< ERROR!
+java.util.IllegalFormatConversionException: d != java.lang.String
+	at java.base/java.util.Formatter$FormatSpecifier.failConversion(Formatter.java:4442)
+	at java.base/java.util.Formatter$FormatSpecifier.printInteger(Formatter.java:2963)
+	at java.base/java.util.Formatter$FormatSpecifier.print(Formatter.java:2918)
+	at java.base/java.util.Formatter.format(Formatter.java:2689)
+	at java.base/java.util.Formatter.format(Formatter.java:2625)
+	at java.base/java.lang.String.format(String.java:4145)
+	at vn.phenikaa.minipay.core.ReceiptTemplate.render(ReceiptTemplate.java:11)
+	at vn.phenikaa.minipay.service.LedgerService.receipt(LedgerService.java:85)
+	at vn.phenikaa.minipay.Lab3InputTest.v03_receiptTemplateIsNotAFormatString(Lab3InputTest.java:46)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[ERROR] vn.phenikaa.minipay.Lab3InputTest.v02_exportRejectsPathTraversal -- Time elapsed: 0.013 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at vn.phenikaa.minipay.Lab3InputTest.v02_exportRejectsPathTraversal(Lab3InputTest.java:36)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+[ERROR] Failures: 
+[ERROR]   Lab3InputTest.v01_logLinesCannotBeForged:27 audit line chua xuong dong: 2023-11-14T22:13:20Z login_failed user=evil
+2026-01-01T00:00:00Z login user=admin ==> expected: <false> but was: <true>
+[ERROR]   Lab3InputTest.v02_exportRejectsPathTraversal:36 Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+[ERROR]   Lab3InputTest.v04_parametersAreValidated:56 Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+[ERROR] Errors: 
+[ERROR]   Lab3InputTest.v03_receiptTemplateIsNotAFormatString:46 � IllegalFormatConversion d != java.lang.String
+[ERROR] Tests run: 4, Failures: 3, Errors: 1, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project minipay: There are test failures.
+[ERROR] 
+[ERROR] Please refer to C:\Users\chaul\AppData\Local\Packages\OpenAI.Codex_2p2nqsd0c76g0\AC\#!sandbox.{aef7a56d-82b2-43df-87af-e4a166ba36d5}\Temp\minipay-lab3-v0-baseline\starter\target\surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

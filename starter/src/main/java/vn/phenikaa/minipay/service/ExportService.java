@@ -32,9 +32,17 @@ public class ExportService {
     }
 
     public Path exportToFile(User actor, String name, Path baseDir) throws IOException {
-        Path target = Paths.get(baseDir.toString(), name + ".csv");              // V02: "../../x" thoát khỏi thư mục
-        Files.createDirectories(baseDir);
-        Files.writeString(target, statementCsv(actor), StandardCharsets.UTF_8);  // V02: ghi đè tệp có sẵn
+        String valid = vn.phenikaa.minipay.core.Validators.canonical(name, 40, false);
+        if (!valid.matches("[A-Za-z0-9_-]{1,40}")) throw new IllegalArgumentException("invalid export name");
+        Path base = baseDir.toAbsolutePath().normalize();
+        Path target = base.resolve(valid + ".csv").normalize();
+        if (!base.equals(target.getParent())) throw new IllegalArgumentException("invalid export path");
+        Files.createDirectories(base);
+        try {
+            Files.writeString(target, statementCsv(actor), StandardCharsets.UTF_8, StandardOpenOption.CREATE_NEW, StandardOpenOption.WRITE);
+        } catch (FileAlreadyExistsException e) {
+            throw new IllegalStateException("export already exists", e);
+        }
         return target;
     }
 }

@@ -16,15 +16,14 @@ public class AuthService {
     public AuthService(Repository repo, Clock clock) { this.repo = repo; this.clock = clock; }
 
     public User register(String name, char[] password) {
-        name = Validators.username(name);
-        final String validatedName = name;
+        String cleanName = Validators.username(name);
         try {
             User u = repo.inTransaction(() -> {
-                User created = repo.createUser(validatedName, PasswordHasher.hash(password), Role.MEMBER);
+                User created = repo.createUser(cleanName, PasswordHasher.hash(password), Role.MEMBER);
                 repo.createAccount(created.id());
                 return created;
             });
-            repo.audit(clock.instant() + " " + SafeLog.event("register", "user", validatedName));
+            repo.audit(clock.instant() + " " + SafeLog.event("register", "user", cleanName));
             return u;
         } catch (Repository.DuplicateUserException e) {
             throw new ServiceException.Conflict("username unavailable");

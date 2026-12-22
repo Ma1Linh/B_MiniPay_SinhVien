@@ -3,7 +3,7 @@ package vn.phenikaa.minipay.core;
 import java.text.Normalizer;
 import java.util.regex.Pattern;
 
-/** Canonical input checks shared by web, CLI and service entry points. */
+/** v1 — V04: chuẩn hóa NFC, giới hạn độ dài, cấm ký tự điều khiển, danh sách trắng bằng matches(). */
 public final class Validators {
     private Validators() { }
 
@@ -14,30 +14,48 @@ public final class Validators {
     private static final Pattern REQUEST_ID = Pattern.compile("[A-Za-z0-9-]{8,36}");
 
     public static String canonical(String s, int maxLen, boolean allowNewlines) {
-        if (s == null) throw new IllegalArgumentException("value required");
+        if (s == null) throw new IllegalArgumentException("null");
         String n = Normalizer.normalize(s, Normalizer.Form.NFC);
         if (n.length() > maxLen) throw new IllegalArgumentException("too long");
         for (int i = 0; i < n.length();) {
-            int cp = n.codePointAt(i);
-            int type = Character.getType(cp);
-            if (Character.isISOControl(cp) || type == Character.FORMAT) throw new IllegalArgumentException("control character");
-            i += Character.charCount(cp);
+            int ch = n.codePointAt(i);
+            i += Character.charCount(ch);
+            if (allowNewlines && (ch == '\n' || ch == '\r')) continue;
+            if (Character.isISOControl(ch) || Character.getType(ch) == Character.FORMAT)
+                throw new IllegalArgumentException("control character");
         }
         return n;
     }
+
     public static String username(String s) {
         String n = canonical(s, 32, false);
-        if (!USERNAME.matcher(n).matches()) throw new IllegalArgumentException("invalid username");
+        if (!USERNAME.matcher(n).matches()) throw new IllegalArgumentException("bad username");
         return n;
     }
-    public static String memo(String s) { return canonical(s == null ? "" : s, 140, false); }
+
+    public static String memo(String s) {
+        return s == null ? "" : canonical(s, 140, false);
+    }
+
     public static String requestId(String s) {
         String n = canonical(s, 36, false);
-        if (!REQUEST_ID.matcher(n).matches()) throw new IllegalArgumentException("invalid request id");
+        if (!REQUEST_ID.matcher(n).matches()) throw new IllegalArgumentException("bad request id");
         return n;
     }
-    public static String keyword(String s) { return canonical(s == null ? "" : s, 64, false); }
-    public static int page(int p) { if (p < 0 || p > MAX_PAGE) throw new IllegalArgumentException("invalid page"); return p; }
-    public static int pageSize(int n) { if (n < 1 || n > MAX_PAGE_SIZE) throw new IllegalArgumentException("invalid page size"); return n; }
-    public static void password(char[] pw, String username) { /* V07: không có chính sách mật khẩu */ }
+
+    public static String keyword(String s) {
+        return s == null ? "" : canonical(s, 64, false);
+    }
+
+    public static int page(int p) {
+        if (p < 0 || p > MAX_PAGE) throw new IllegalArgumentException("bad page");
+        return p;
+    }
+
+    public static int pageSize(int n) {
+        if (n < 1 || n > MAX_PAGE_SIZE) throw new IllegalArgumentException("bad page size");
+        return n;
+    }
+
+    public static void password(char[] pw, String username) { /* V07: để Lab sau */ }
 }

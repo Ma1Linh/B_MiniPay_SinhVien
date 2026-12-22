@@ -4,18 +4,22 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/** Renders only fixed placeholders; template text is never interpreted as a format string. */
+/** v1 — V03 (CWE-134): mẫu người dùng chỉ được thay các chỗ trống cố định, không đi qua String.format. */
 public final class ReceiptTemplate {
     private ReceiptTemplate() { }
     public static final String DEFAULT = "Giao dich ${id}: ${from} -> ${to}, so tien ${amount}";
-    private static final Pattern PLACEHOLDER = Pattern.compile("\\$\\{(from|to|amount|id)}");
+
+    private static final Pattern SLOT = Pattern.compile("\\$\\{(from|to|amount|id)}");
 
     public static String render(String template, Map<String, String> values) {
-        String safe = vn.phenikaa.minipay.core.Validators.canonical(template, 200, false);
-        Matcher matcher = PLACEHOLDER.matcher(safe);
-        StringBuffer result = new StringBuffer();
-        while (matcher.find()) matcher.appendReplacement(result, Matcher.quoteReplacement(values.getOrDefault(matcher.group(1), "")));
-        matcher.appendTail(result);
-        return result.toString();
+        String t = Validators.canonical(template, 200, false);
+        Matcher m = SLOT.matcher(t);
+        StringBuilder sb = new StringBuilder();
+        while (m.find()) {
+            String v = values.get(m.group(1));
+            m.appendReplacement(sb, Matcher.quoteReplacement(v == null ? "" : v));
+        }
+        m.appendTail(sb);
+        return sb.toString();
     }
 }

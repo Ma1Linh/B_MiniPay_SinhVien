@@ -12,7 +12,7 @@
       <tr><th>#</th><th>Tu</th><th>Den</th><th>So tien</th><th>Ghi chu</th><th></th></tr>
       <tr th:each="t : ${pending}">
         <td th:text="${t.id}"></td><td th:text="${t.from}"></td><td th:text="${t.to}"></td>
-        <td th:text="${t.amount}"></td><td th:utext="${t.memo}"></td>
+        <td th:text="${t.amount}"></td><td th:text="${t.memo}"></td>
         <td class="row">
           <form th:action="@{/admin/approve/{id}(id=${t.id})}" method="post"><button class="ok" type="submit">Duyet</button></form>
           <form th:action="@{/admin/reject/{id}(id=${t.id})}" method="post"><button class="danger" type="submit">Tu choi</button></form>
@@ -37,7 +37,7 @@
   </div>
   <div class="card">
     <h2>Nhat ky kiem toan (100 dong cuoi)</h2>
-    <div class="log"><div th:each="l : ${audit}" th:utext="${l}"></div></div>
+    <div class="log"><div th:each="l : ${audit}" th:text="${l}"></div></div>
   </div>
 </main>
 </body>

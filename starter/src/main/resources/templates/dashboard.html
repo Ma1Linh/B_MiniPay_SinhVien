@@ -26,7 +26,7 @@
       <tr th:each="t : ${recent}">
         <td><a th:href="@{/tx/{id}(id=${t.id})}" th:text="${t.id}">1</a></td>
         <td th:text="${t.from}"></td><td th:text="${t.to}"></td><td th:text="${t.amount}"></td>
-        <td th:text="${t.status}"></td><td th:utext="${t.memo}"></td>
+        <td th:text="${t.status}"></td><td th:text="${t.memo}"></td>
       </tr>
     </table>
   </div>

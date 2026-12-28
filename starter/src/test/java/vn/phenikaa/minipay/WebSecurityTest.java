@@ -76,8 +76,10 @@ class WebSecurityTest {
     // V10 — tiêu đề bảo vệ và mặc định từ chối
     @Test void v10_securityHeadersAndDefaultDeny() throws Exception {
         MvcResult r = mvc.perform(get("/login")).andReturn();
-        assertNotNull(r.getResponse().getHeader("Content-Security-Policy"));
+        assertEquals("default-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'",
+                r.getResponse().getHeader("Content-Security-Policy"));
         assertEquals("nosniff", r.getResponse().getHeader("X-Content-Type-Options"));
+        assertEquals("no-referrer", r.getResponse().getHeader("Referrer-Policy"));
         assertEquals("DENY", r.getResponse().getHeader("X-Frame-Options"));
         MvcResult anon = mvc.perform(get("/history")).andReturn();
         assertEquals(302, anon.getResponse().getStatus());

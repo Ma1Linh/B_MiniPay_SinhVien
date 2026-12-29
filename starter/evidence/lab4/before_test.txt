@@ -1,0 +1,242 @@
+﻿[ERROR] Tests run: 4, Failures: 3, Errors: 1, Skipped: 0, Time elapsed: 0.783 s <<< FAILURE! -- in vn.phenikaa.minipay.Lab4InjectionH2Test
+[ERROR] vn.phenikaa.minipay.Lab4InjectionH2Test.v05_stackedStatementsDoNotRun -- Time elapsed: 0.637 s <<< ERROR!
+vn.phenikaa.minipay.store.JdbcRepository$DataAccessFailure: data access failure
+	at vn.phenikaa.minipay.store.JdbcRepository.translate(JdbcRepository.java:63)
+	at vn.phenikaa.minipay.store.JdbcRepository.run(JdbcRepository.java:53)
+	at vn.phenikaa.minipay.store.JdbcRepository.history(JdbcRepository.java:218)
+	at vn.phenikaa.minipay.Lab4InjectionH2Test.v05_stackedStatementsDoNotRun(Lab4InjectionH2Test.java:54)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+Caused by: org.h2.jdbc.JdbcSQLSyntaxErrorException: Table "TXS" not found; SQL statement:
+SELECT id, from_acc, to_acc, amount, fee, memo, status, created_at, request_id FROM txs WHERE (from_acc = 2 OR to_acc = 2) ORDER BY id DESC LIMIT 50 OFFSET 0 [42102-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:514)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.command.Parser.getTableOrViewNotFoundDbException(Parser.java:8064)
+	at org.h2.command.Parser.getTableOrViewNotFoundDbException(Parser.java:8035)
+	at org.h2.command.Parser.readTableOrView(Parser.java:8024)
+	at org.h2.command.Parser.readTablePrimary(Parser.java:1788)
+	at org.h2.command.Parser.readTableReference(Parser.java:2268)
+	at org.h2.command.Parser.parseSelectFromPart(Parser.java:2718)
+	at org.h2.command.Parser.parseSelect(Parser.java:2824)
+	at org.h2.command.Parser.parseQueryPrimary(Parser.java:2708)
+	at org.h2.command.Parser.parseQueryTerm(Parser.java:2564)
+	at org.h2.command.Parser.parseQueryExpressionBody(Parser.java:2543)
+	at org.h2.command.Parser.parseQueryExpressionBodyAndEndOfQuery(Parser.java:2536)
+	at org.h2.command.Parser.parseQueryExpression(Parser.java:2529)
+	at org.h2.command.Parser.parseQuery(Parser.java:2498)
+	at org.h2.command.Parser.parsePrepared(Parser.java:627)
+	at org.h2.command.Parser.parse(Parser.java:592)
+	at org.h2.command.Parser.parse(Parser.java:564)
+	at org.h2.command.Parser.prepareCommand(Parser.java:483)
+	at org.h2.engine.SessionLocal.prepareLocal(SessionLocal.java:639)
+	at org.h2.engine.SessionLocal.prepareCommand(SessionLocal.java:559)
+	at org.h2.jdbc.JdbcConnection.prepareCommand(JdbcConnection.java:1166)
+	at org.h2.jdbc.JdbcStatement.executeQuery(JdbcStatement.java:94)
+	at vn.phenikaa.minipay.store.JdbcRepository.lambda$14(JdbcRepository.java:220)
+	at vn.phenikaa.minipay.store.JdbcRepository.run(JdbcRepository.java:51)
+	... 5 more
+
+[ERROR] vn.phenikaa.minipay.Lab4InjectionH2Test.v05_loginLookupIsParameterized -- Time elapsed: 0.043 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: khong duoc khop: ' OR '1'='1 ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at vn.phenikaa.minipay.Lab4InjectionH2Test.v05_loginLookupIsParameterized(Lab4InjectionH2Test.java:29)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] vn.phenikaa.minipay.Lab4InjectionH2Test.v05_likeWildcardsAreLiteral -- Time elapsed: 0.033 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: % chi khop ky tu % that ==> expected: <1> but was: <2>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:563)
+	at vn.phenikaa.minipay.Lab4InjectionH2Test.v05_likeWildcardsAreLiteral(Lab4InjectionH2Test.java:47)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] vn.phenikaa.minipay.Lab4InjectionH2Test.v05_historySearchCannotLeakOtherUsersRows -- Time elapsed: 0.032 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: khong duoc ro ri du lieu voi tu khoa: ' OR 1=1 -- ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at vn.phenikaa.minipay.Lab4InjectionH2Test.v05_historySearchCannotLeakOtherUsersRows(Lab4InjectionH2Test.java:38)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-29T21:56:01.301+07:00  INFO 4500 --- [minipay] [           main] vn.phenikaa.minipay.WebSecurityTest      : Starting WebSecurityTest using Java 25 with PID 4500 (started by Admin in C:\Users\Admin\Downloads\B_MiniPay_SinhVien\starter)
+2026-12-29T21:56:01.303+07:00  INFO 4500 --- [minipay] [           main] vn.phenikaa.minipay.WebSecurityTest      : The following 1 profile is active: "test"
+2026-12-29T21:56:02.357+07:00  INFO 4500 --- [minipay] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-29T21:56:02.369+07:00  INFO 4500 --- [minipay] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn185: url=jdbc:h2:mem:minipaytest user=SA
+2026-12-29T21:56:02.371+07:00  INFO 4500 --- [minipay] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-29T21:56:02.469+07:00  INFO 4500 --- [minipay] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name miniPayUserDetailsService
+mvn : WARNING: A restricted method in java.lang.System has been called
+At line:3 char:1
++ mvn -q -Dtest='Lab4InjectionH2Test,WebSecurityTest#v06*' test 2>&1 |  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: A rest...has been called:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+WARNING: java.lang.System::load has been called by org.apache.tomcat.jni.Library in an unnamed module (file:/C:/Us
+ers/Admin/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/10.1.31/tomcat-embed-core-10.1.31.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+2026-12-29T21:56:03.103+07:00  INFO 4500 --- [minipay] [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:minipaytest'
+2026-12-29T21:56:03.194+07:00  INFO 4500 --- [minipay] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-29T21:56:03.194+07:00  INFO 4500 --- [minipay] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-29T21:56:03.195+07:00  INFO 4500 --- [minipay] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-12-29T21:56:03.216+07:00  INFO 4500 --- [minipay] [           main] vn.phenikaa.minipay.WebSecurityTest      : Started WebSecurityTest in 2.224 seconds (process running for 4.443)
+WARNING: A Java agent has been loaded dynamically 
+(C:\Users\Admin\.m2\repository\net\bytebuddy\byte-buddy-agent\1.14.19\byte-buddy-agent-1.14.19.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath 
+has been appended
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /history
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=alicea2b882, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_MEMBER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_MEMBER]]]}
+
+Handler:
+             Type = vn.phenikaa.minipay.web.WebController
+           Method = vn.phenikaa.minipay.web.WebController#history(Principal, String, int, Model)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = history
+             View = null
+        Attribute = rows
+            value = [TxView[id=2, from=alicea2b882, to=boba2b882, amount=10.000 VND, fee=50 VND, status=COMPLETED, memo=<script>alert(1)</script>, time=29/12/2026 21:56:03], TxView[id=1, from=external, to=alicea2b882, amount=1.000.000 VND, fee=0 VND, status=COMPLETED, memo=Nap tien, time=29/12/2026 21:56:03]]
+        Attribute = q
+            value = 
+        Attribute = page
+            value = 0
+        Attribute = hasNext
+            value = false
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"en", Content-Type:"text/html;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lich su - MiniPay</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">MiniPay</a>
+  
+    <a href="/">Vi</a>
+    <a href="/transfer">Chuyen tien</a>
+    <a href="/history">Lich su</a>
+    <a href="/export">Xuat sao ke</a>
+  
+  
+  <form action="/logout" method="post"><button type="submit">Dang xuat</button></form>
+</header>
+<main>
+  <div class="card">
+    <h1>Lich su giao dich</h1>
+    <form action="/history" method="get" class="row">
+      <input type="text" name="q" value="" maxlength="64" placeholder="Tim theo ghi chu">
+      <button class="primary" type="submit">Tim</button>
+    </form>
+    
+    <table>
+      <tr><th>#</th><th>Thoi gian</th><th>Tu</th><th>Den</th><th>So tien</th><th>Phi</th><th>Trang thai</th><th>Ghi chu</th></tr>
+      <tr>
+        <td><a href="/tx/2">2</a></td>
+        <td>29/12/2026 21:56:03</td><td>alicea2b882</td><td>boba2b882</td>
+        <td>10.000 VND</td><td>50 VND</td><td>COMPLETED</td><td><script>alert(1)</script></td>
+      </tr>
+      <tr>
+        <td><a href="/tx/1">1</a></td>
+        <td>29/12/2026 21:56:03</td><td>external</td><td>alicea2b882</td>
+        <td>1.000.000 VND</td><td>0 VND</td><td>COMPLETED</td><td>Nap tien</td>
+      </tr>
+    </table>
+    <div class="row">
+      
+      
+    </div>
+  </div>
+</main>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 3.634 s <<< FAILURE! -- in vn.phenikaa.minipay.WebSecurityTest
+[ERROR] vn.phenikaa.minipay.WebSecurityTest.v06_userContentIsHtmlEscaped -- Time elapsed: 0.982 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: ghi chu phai duoc ma hoa ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+	at vn.phenikaa.minipay.WebSecurityTest.v06_userContentIsHtmlEscaped(WebSecurityTest.java:57)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] Failures: 
+[ERROR]   Lab4InjectionH2Test.v05_historySearchCannotLeakOtherUsersRows:38 khong duoc ro ri du lieu voi tu khoa: ' OR 1=1 -- ==> expected: <true> but was: <false>
+[ERROR]   Lab4InjectionH2Test.v05_likeWildcardsAreLiteral:47 % chi khop ky tu % that ==> expected: <1> but was: <2>
+[ERROR]   Lab4InjectionH2Test.v05_loginLookupIsParameterized:29 khong duoc khop: ' OR '1'='1 ==> expected: <true> but was: <false>
+[ERROR]   WebSecurityTest.v06_userContentIsHtmlEscaped:57 ghi chu phai duoc ma hoa ==> expected: <false> but was: <true>
+[ERROR] Errors: 
+[ERROR]   Lab4InjectionH2Test.v05_stackedStatementsDoNotRun:54 ╗ DataAccessFailure data access failure
+[ERROR] Tests run: 5, Failures: 4, Errors: 1, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project minipay: There are test failures.
+[ERROR] 
+[ERROR] Please refer to C:\Users\Admin\Downloads\B_MiniPay_SinhVien\starter\target\surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

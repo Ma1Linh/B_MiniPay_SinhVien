@@ -1,10 +1,24 @@
 package vn.phenikaa.minipay.store;
 
-import java.sql.*;
-import java.util.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
+import java.util.Optional;
 import java.util.function.Supplier;
+
 import javax.sql.DataSource;
-import vn.phenikaa.minipay.model.*;
+
+import vn.phenikaa.minipay.model.Account;
+import vn.phenikaa.minipay.model.Role;
+import vn.phenikaa.minipay.model.Tx;
+import vn.phenikaa.minipay.model.TxStatus;
+import vn.phenikaa.minipay.model.User;
 
 /**
  * v0 — CỐ Ý CÓ LỖI. V05 (CWE-89): findUserByName và history ghép chuỗi SQL.
@@ -98,9 +112,12 @@ public class JdbcRepository implements Repository {
     }
     @Override public Optional<User> findUserByName(String name) {
         return run(c -> {
-            try (Statement st = c.createStatement();
-                 ResultSet r = st.executeQuery("SELECT id, name, pw, role FROM users WHERE name = '" + name + "'")) {   // V05
-                return r.next() ? Optional.of(user(r)) : Optional.<User>empty();
+            try (PreparedStatement p = c.prepareStatement(
+                    "SELECT id, name, pw, role FROM users WHERE name = ?")) {
+                p.setString(1, name);
+                try (ResultSet r = p.executeQuery()) {
+                    return r.next() ? Optional.of(user(r)) : Optional.<User>empty();
+                }
             }
         });
     }
@@ -211,14 +228,33 @@ public class JdbcRepository implements Repository {
             }
         });
     }
+    private static String escapeLike(String s) {
+        return s.replace("\\", "\\\\")
+                .replace("%", "\\%")
+                .replace("_", "\\_");
+    }
+
     @Override public List<Tx> history(long accountId, String keyword, int page, int size) {
-        String sql = "SELECT " + TX_COLS + " FROM txs WHERE (from_acc = " + accountId + " OR to_acc = " + accountId + ")"
-                + (keyword != null && !keyword.isEmpty() ? " AND LOWER(memo) LIKE '%" + keyword.toLowerCase(Locale.ROOT) + "%'" : "")   // V05
-                + " ORDER BY id DESC LIMIT " + size + " OFFSET " + ((long) page * size);
+        boolean hasKeyword = keyword != null && !keyword.isEmpty();
+        int safeSize = Math.max(0, size);
+        long safeOffset = (long) Math.max(0, page) * safeSize;
+        String sql = "SELECT " + TX_COLS + " FROM txs WHERE (from_acc = ? OR to_acc = ?)"
+                + (hasKeyword ? " AND LOWER(memo) LIKE ? ESCAPE '\\'" : "")
+                + " ORDER BY id DESC LIMIT ? OFFSET ?";
         return run(c -> {
             List<Tx> out = new ArrayList<>();
-            try (Statement st = c.createStatement(); ResultSet r = st.executeQuery(sql)) {
-                while (r.next()) out.add(tx(r));
+            try (PreparedStatement p = c.prepareStatement(sql)) {
+                int i = 1;
+                p.setLong(i++, accountId);
+                p.setLong(i++, accountId);
+                if (hasKeyword) {
+                    p.setString(i++, "%" + escapeLike(keyword.toLowerCase(Locale.ROOT)) + "%");
+                }
+                p.setInt(i++, safeSize);
+                p.setLong(i, safeOffset);
+                try (ResultSet r = p.executeQuery()) {
+                    while (r.next()) out.add(tx(r));
+                }
             }
             return out;
         });

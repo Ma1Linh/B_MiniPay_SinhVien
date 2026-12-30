@@ -115,6 +115,14 @@ Thang ưu tiên lấy từ risk register hiện có: xác suất và tác độn
 - **Hệ quả:** Một lớp bị bỏ sót không lập tức cho phép vượt toàn bộ bảo vệ; quy tắc được bảo vệ ở mỗi ranh giới. Cần tránh các kiểm tra không nguyên tử khi có cạnh tranh.
 - **Kiểm chứng:** `WebSecurityTest`, `Lab5AccessTest`, `Lab6RaceH2Test`; `ArchitectureRulesTest.onlyStoreLayerTouchesJdbc` giữ JDBC trong store.
 
+### ADR-004 — Tài khoản CSDL của ứng dụng không cần quyền DDL sau khi khởi tạo
+
+- **Trạng thái:** Chấp nhận làm kiến trúc đích; v2 chưa triển khai (ứng dụng vẫn kết nối bằng `sa`).
+- **Bối cảnh:** Lab 4 đã tham số hóa toàn bộ truy vấn trong `JdbcRepository` (V05), chặn SQL injection ở tầng câu lệnh. Tuy nhiên nếu còn lỗi sót ở truy vấn khác trong tương lai, hậu quả vẫn phụ thuộc vào quyền của tài khoản CSDL đang dùng. `initSchema()` hiện chạy DDL (`CREATE TABLE IF NOT EXISTS ...`) bằng chính tài khoản `sa` mà ứng dụng dùng để đọc/ghi dữ liệu nghiệp vụ.
+- **Quyết định:** Tách tài khoản khởi tạo lược đồ (chạy DDL một lần khi triển khai) khỏi tài khoản chạy ứng dụng; tài khoản chạy chỉ cần quyền DML (SELECT/INSERT/UPDATE) trên `users`, `accounts`, `txs`, `audit`, không có quyền `CREATE`/`DROP`/`ALTER`. Mật khẩu CSDL lấy từ cấu hình ngoài mã nguồn (biến môi trường hoặc secret store), không để trống như hiện tại.
+- **Hệ quả:** Một lỗi SQL injection sót lại (ví dụ dạng stacked query) không thể `DROP TABLE` hay `ALTER` lược đồ, giảm mức độ nghiêm trọng dù không loại bỏ hoàn toàn rủi ro. Cần thêm bước migration/khởi tạo tách biệt khi triển khai thật, không chỉ chạy `initSchema()` trong constructor của repository.
+- **Kiểm chứng:** `Lab4InjectionH2Test.v05_stackedStatementsDoNotRun` và payload bổ sung của nhóm `v05_groupPayloadStackedUpdateDoesNotRun` xác nhận stacked query không còn thực thi được ở tầng câu lệnh (nhờ `PreparedStatement`); việc giới hạn quyền tài khoản CSDL là lớp phòng thủ bổ sung, chưa được kiểm chứng bằng test tự động vì v2 chưa đổi cấu hình kết nối.
+
 ## 7. Kiểm tra kiến trúc
 
 `ArchitectureRulesTest` kiểm tra ba quy tắc: lõi không phụ thuộc Spring/Web; JDBC chỉ ở `store` (ngoại lệ kiểu `SQLException`); và API Java serialization chỉ ở `BackupService`. Lệnh `mvn -q -Dtest=ArchitectureRulesTest test` đã chạy trong `starter/`: 3 test, 0 failure, 0 error, 0 skipped. Log được lưu tại [`evidence/lab2/architecture_rules.txt`](../evidence/lab2/architecture_rules.txt). Quy tắc mới cô lập vị trí serialization nhưng không khẳng định cách dùng `ObjectInputStream` trong v0 là an toàn.

@@ -1,0 +1,1233 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< vn.phenikaa:minipay >-------------------------
+[INFO] Building MiniPay 2.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ minipay ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 10 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ minipay ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ minipay ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ minipay ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ minipay ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running vn.phenikaa.minipay.ArchitectureRulesTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.070 s -- in vn.phenikaa.minipay.ArchitectureRulesTest
+[INFO] Running vn.phenikaa.minipay.Lab3InputTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.114 s -- in vn.phenikaa.minipay.Lab3InputTest
+[INFO] Running vn.phenikaa.minipay.Lab4InjectionH2Test
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.424 s -- in vn.phenikaa.minipay.Lab4InjectionH2Test
+[INFO] Running vn.phenikaa.minipay.Lab5AccessTest
+[ERROR] Tests run: 6, Failures: 6, Errors: 0, Skipped: 0, Time elapsed: 0.044 s <<< FAILURE! -- in vn.phenikaa.minipay.Lab5AccessTest
+[ERROR] vn.phenikaa.minipay.Lab5AccessTest.v07_passwordsAreSaltedSlowHashes -- Time elapsed: 0.010 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: dinh dang pbkdf2$iter$salt$hash ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at vn.phenikaa.minipay.Lab5AccessTest.v07_passwordsAreSaltedSlowHashes(Lab5AccessTest.java:28)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] vn.phenikaa.minipay.Lab5AccessTest.v08_onlyPartiesCanViewTransaction -- Time elapsed: 0.006 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected vn.phenikaa.minipay.service.ServiceException.NotFound to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at vn.phenikaa.minipay.Lab5AccessTest.v08_onlyPartiesCanViewTransaction(Lab5AccessTest.java:54)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] vn.phenikaa.minipay.Lab5AccessTest.v07_passwordPolicyAndLockout -- Time elapsed: 0.006 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at vn.phenikaa.minipay.Lab5AccessTest.v07_passwordPolicyAndLockout(Lab5AccessTest.java:37)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] vn.phenikaa.minipay.Lab5AccessTest.v11_roleChecksAreEnforcedInServices -- Time elapsed: 0.006 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected vn.phenikaa.minipay.service.ServiceException.Forbidden to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at vn.phenikaa.minipay.Lab5AccessTest.v11_roleChecksAreEnforcedInServices(Lab5AccessTest.java:61)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] vn.phenikaa.minipay.Lab5AccessTest.v07_loginErrorsDoNotRevealWhichPartWasWrong -- Time elapsed: 0.006 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <wrong password> but was: <unknown user>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at vn.phenikaa.minipay.Lab5AccessTest.v07_loginErrorsDoNotRevealWhichPartWasWrong(Lab5AccessTest.java:47)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] vn.phenikaa.minipay.Lab5AccessTest.v11_systemAccountCannotLogInAndAdminHasNoDefaultPassword -- Time elapsed: 0.005 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: khong co mat khau mac dinh co dinh ==> Expected vn.phenikaa.minipay.service.ServiceException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:39)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3131)
+	at vn.phenikaa.minipay.Lab5AccessTest.v11_systemAccountCannotLogInAndAdminHasNoDefaultPassword(Lab5AccessTest.java:76)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[INFO] Running vn.phenikaa.minipay.Lab6RaceH2Test
+[ERROR] Tests run: 6, Failures: 5, Errors: 0, Skipped: 0, Time elapsed: 0.164 s <<< FAILURE! -- in vn.phenikaa.minipay.Lab6RaceH2Test
+[ERROR] vn.phenikaa.minipay.Lab6RaceH2Test.crossTransfersDoNotDeadlock -- Time elapsed: 0.037 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+	at vn.phenikaa.minipay.Lab6RaceTest.crossTransfersDoNotDeadlock(Lab6RaceTest.java:118)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] vn.phenikaa.minipay.Lab6RaceH2Test.v13_depositIsIdempotentToo -- Time elapsed: 0.009 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <105000> but was: <110000>
+	at vn.phenikaa.minipay.Lab6RaceTest.v13_depositIsIdempotentToo(Lab6RaceTest.java:78)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] vn.phenikaa.minipay.Lab6RaceH2Test.v13_duplicateRequestIsIdempotent -- Time elapsed: 0.018 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <2> but was: <3>
+	at vn.phenikaa.minipay.Lab6RaceTest.v13_duplicateRequestIsIdempotent(Lab6RaceTest.java:61)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] vn.phenikaa.minipay.Lab6RaceH2Test.v12_concurrentTransfersCannotOverdraw -- Time elapsed: 0.023 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: chi 9 lenh duoc thanh cong ==> expected: <9> but was: <20>
+	at vn.phenikaa.minipay.Lab6RaceTest.v12_concurrentTransfersCannotOverdraw(Lab6RaceTest.java:49)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] vn.phenikaa.minipay.Lab6RaceH2Test.v13_pendingTransactionIsDecidedOnce -- Time elapsed: 0.030 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: chi mot lan duyet thanh cong ==> expected: <1> but was: <6>
+	at vn.phenikaa.minipay.Lab6RaceTest.v13_pendingTransactionIsDecidedOnce(Lab6RaceTest.java:91)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[INFO] Running vn.phenikaa.minipay.Lab6RaceTest
+[ERROR] Tests run: 6, Failures: 4, Errors: 0, Skipped: 0, Time elapsed: 0.060 s <<< FAILURE! -- in vn.phenikaa.minipay.Lab6RaceTest
+[ERROR] vn.phenikaa.minipay.Lab6RaceTest.v13_depositIsIdempotentToo -- Time elapsed: 0.003 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <105000> but was: <110000>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:166)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:161)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:632)
+	at vn.phenikaa.minipay.Lab6RaceTest.v13_depositIsIdempotentToo(Lab6RaceTest.java:78)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] vn.phenikaa.minipay.Lab6RaceTest.v13_duplicateRequestIsIdempotent -- Time elapsed: 0.010 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <2> but was: <3>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:166)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:161)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:632)
+	at vn.phenikaa.minipay.Lab6RaceTest.v13_duplicateRequestIsIdempotent(Lab6RaceTest.java:61)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] vn.phenikaa.minipay.Lab6RaceTest.v12_concurrentTransfersCannotOverdraw -- Time elapsed: 0.010 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: chi 9 lenh duoc thanh cong ==> expected: <9> but was: <20>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:166)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:664)
+	at vn.phenikaa.minipay.Lab6RaceTest.v12_concurrentTransfersCannotOverdraw(Lab6RaceTest.java:49)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] vn.phenikaa.minipay.Lab6RaceTest.v13_pendingTransactionIsDecidedOnce -- Time elapsed: 0.011 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: chi mot lan duyet thanh cong ==> expected: <1> but was: <6>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:166)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:664)
+	at vn.phenikaa.minipay.Lab6RaceTest.v13_pendingTransactionIsDecidedOnce(Lab6RaceTest.java:91)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[INFO] Running vn.phenikaa.minipay.Lab7MoneyAndDataTest
+[ERROR] Tests run: 10, Failures: 9, Errors: 0, Skipped: 0, Time elapsed: 0.115 s <<< FAILURE! -- in vn.phenikaa.minipay.Lab7MoneyAndDataTest
+[ERROR] vn.phenikaa.minipay.Lab7MoneyAndDataTest.v15_microTransfersStillPayFee -- Time elapsed: 0.057 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: moi lenh nho van phai nop phi toi thieu 1 dong ==> expected: <10> but was: <0>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:166)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:664)
+	at vn.phenikaa.minipay.Lab7MoneyAndDataTest.v15_microTransfersStillPayFee(Lab7MoneyAndDataTest.java:67)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] vn.phenikaa.minipay.Lab7MoneyAndDataTest.v16_legacyDeserializationRejectsUnexpectedClasses -- Time elapsed: 0.008 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.io.IOException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at vn.phenikaa.minipay.Lab7MoneyAndDataTest.v16_legacyDeserializationRejectsUnexpectedClasses(Lab7MoneyAndDataTest.java:81)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] vn.phenikaa.minipay.Lab7MoneyAndDataTest.v15_feeRoundsUpAndNeverZero -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <1> but was: <0>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:166)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:161)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:632)
+	at vn.phenikaa.minipay.Lab7MoneyAndDataTest.v15_feeRoundsUpAndNeverZero(Lab7MoneyAndDataTest.java:54)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] vn.phenikaa.minipay.Lab7MoneyAndDataTest.v14_depositLimitsAndOverflow -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at vn.phenikaa.minipay.Lab7MoneyAndDataTest.v14_depositLimitsAndOverflow(Lab7MoneyAndDataTest.java:45)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] vn.phenikaa.minipay.Lab7MoneyAndDataTest.v14_negativeAmountCannotStealMoney -- Time elapsed: 0.005 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at vn.phenikaa.minipay.Lab7MoneyAndDataTest.v14_negativeAmountCannotStealMoney(Lab7MoneyAndDataTest.java:38)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] vn.phenikaa.minipay.Lab7MoneyAndDataTest.v17_csvCellsCannotCarryFormulas -- Time elapsed: 0.021 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: cong thuc phai bi vo hieu hoa bang dau ' ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at vn.phenikaa.minipay.Lab7MoneyAndDataTest.v17_csvCellsCannotCarryFormulas(Lab7MoneyAndDataTest.java:122)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] vn.phenikaa.minipay.Lab7MoneyAndDataTest.v16_legacyFormatIsDisabledByDefault -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Expected vn.phenikaa.minipay.service.ServiceException.Forbidden to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:35)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3115)
+	at vn.phenikaa.minipay.Lab7MoneyAndDataTest.v16_legacyFormatIsDisabledByDefault(Lab7MoneyAndDataTest.java:90)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] vn.phenikaa.minipay.Lab7MoneyAndDataTest.v16_plainTextBackupRoundTrip -- Time elapsed: 0.008 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:31)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:183)
+	at vn.phenikaa.minipay.Lab7MoneyAndDataTest.v16_plainTextBackupRoundTrip(Lab7MoneyAndDataTest.java:98)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] vn.phenikaa.minipay.Lab7MoneyAndDataTest.v14_amountsAreValidatedStrictly -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: phai tu choi: '-100' ==> Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:39)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3131)
+	at vn.phenikaa.minipay.Lab7MoneyAndDataTest.v14_amountsAreValidatedStrictly(Lab7MoneyAndDataTest.java:29)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[INFO] Running vn.phenikaa.minipay.Lab8PropertyTest
+[ERROR] Tests run: 5, Failures: 4, Errors: 0, Skipped: 0, Time elapsed: 1.135 s <<< FAILURE! -- in vn.phenikaa.minipay.Lab8PropertyTest
+[ERROR] vn.phenikaa.minipay.Lab8PropertyTest.randomOperationsConserveMoneyAndNeverGoNegative -- Time elapsed: 1.075 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: bao toan tien (seed 1) ==> expected: <260467168> but was: <374801865>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:166)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:664)
+	at vn.phenikaa.minipay.Lab8PropertyTest.randomOperationsConserveMoneyAndNeverGoNegative(Lab8PropertyTest.java:72)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] vn.phenikaa.minipay.Lab8PropertyTest.moneyParseNeverThrowsAnythingButIllegalArgument -- Time elapsed: 0.006 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: ngoai mien: 0 ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at vn.phenikaa.minipay.Lab8PropertyTest.moneyParseNeverThrowsAnythingButIllegalArgument(Lab8PropertyTest.java:23)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] vn.phenikaa.minipay.Lab8PropertyTest.csvCellNeverStartsWithFormulaCharacter -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: cong thuc con sot: "		=	ab
+'
+,@" ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+	at vn.phenikaa.minipay.Lab8PropertyTest.csvCellNeverStartsWithFormulaCharacter(Lab8PropertyTest.java:98)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] vn.phenikaa.minipay.Lab8PropertyTest.feeProperties -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: lam tron len: phi >= 0.5% so tien ==> expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+	at vn.phenikaa.minipay.Lab8PropertyTest.feeProperties(Lab8PropertyTest.java:36)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[INFO] Running vn.phenikaa.minipay.SmokeTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in vn.phenikaa.minipay.SmokeTest
+[INFO] Running vn.phenikaa.minipay.WebCookieTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-30T08:54:58.447+07:00  INFO 17116 --- [minipay] [           main] vn.phenikaa.minipay.WebCookieTest        : Starting WebCookieTest using Java 25 with PID 17116 (started by Admin in C:\Users\Admin\Downloads\B_MiniPay_SinhVien\starter)
+2026-12-30T08:54:58.449+07:00  INFO 17116 --- [minipay] [           main] vn.phenikaa.minipay.WebCookieTest        : The following 1 profile is active: "test"
+mvn : WARNING: A restricted method in java.lang.System has been called
+At line:1 char:1
++ mvn test 2>&1 | Out-File evidence\lab4\after_test_full.txt -Encoding  ...
++ ~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: A rest...has been called:Str 
+   ing) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+WARNING: java.lang.System::load has been called by org.apache.tomcat.jni.Library 
+in an unnamed module (file:/C:/Users/Admin/.m2/repository/org/apache/tomcat/embed/t
+omcat-embed-core/10.1.31/tomcat-embed-core-10.1.31.jar)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in 
+this module
+WARNING: Restricted methods will be blocked in a future release unless native 
+access is enabled
+
+2026-12-30T08:54:59.527+07:00  INFO 17116 --- [minipay] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-30T08:54:59.542+07:00  INFO 17116 --- [minipay] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-30T08:54:59.542+07:00  INFO 17116 --- [minipay] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.31]
+2026-12-30T08:54:59.600+07:00  INFO 17116 --- [minipay] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-30T08:54:59.600+07:00  INFO 17116 --- [minipay] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1131 ms
+2026-12-30T08:54:59.627+07:00  INFO 17116 --- [minipay] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-30T08:54:59.637+07:00  INFO 17116 --- [minipay] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn905: url=jdbc:h2:mem:minipaytest user=SA
+2026-12-30T08:54:59.639+07:00  INFO 17116 --- [minipay] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-30T08:54:59.649+07:00  INFO 17116 --- [minipay] [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:minipaytest'
+2026-12-30T08:54:59.782+07:00  INFO 17116 --- [minipay] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name miniPayUserDetailsService
+2026-12-30T08:55:00.291+07:00  INFO 17116 --- [minipay] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 7233 (http) with context path '/'
+2026-12-30T08:55:00.298+07:00  INFO 17116 --- [minipay] [           main] vn.phenikaa.minipay.WebCookieTest        : Started WebCookieTest in 2.12 seconds (process running for 5.313)
+WARNING: A Java agent has been loaded dynamically (C:\Users\Admin\.m2\repository\ne
+t\bytebuddy\byte-buddy-agent\1.14.19\byte-buddy-agent-1.14.19.jar)
+WARNING: If a serviceability tool is in use, please run with 
+-XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with 
+-Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future 
+release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader 
+classes because bootstrap classpath has been appended
+2026-12-30T08:55:00.898+07:00  INFO 17116 --- [minipay] [0-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-30T08:55:00.899+07:00  INFO 17116 --- [minipay] [0-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-30T08:55:00.899+07:00  INFO 17116 --- [minipay] [0-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 3.419 s <<< FAILURE! -- in vn.phenikaa.minipay.WebCookieTest
+[ERROR] vn.phenikaa.minipay.WebCookieTest.v10_sessionCookieIsHttpOnlyAndSameSiteStrict -- Time elapsed: 0.869 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: phai co Set-Cookie ==> expected: not <null>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertNotNull.failNull(AssertNotNull.java:49)
+	at org.junit.jupiter.api.AssertNotNull.assertNotNull(AssertNotNull.java:35)
+	at org.junit.jupiter.api.Assertions.assertNotNull(Assertions.java:312)
+	at vn.phenikaa.minipay.WebCookieTest.v10_sessionCookieIsHttpOnlyAndSameSiteStrict(WebCookieTest.java:24)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[INFO] Running vn.phenikaa.minipay.WebSecurityTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-12-30T08:55:01.230+07:00  INFO 17116 --- [minipay] [           main] vn.phenikaa.minipay.WebSecurityTest      : Starting WebSecurityTest using Java 25 with PID 17116 (started by Admin in C:\Users\Admin\Downloads\B_MiniPay_SinhVien\starter)
+2026-12-30T08:55:01.230+07:00  INFO 17116 --- [minipay] [           main] vn.phenikaa.minipay.WebSecurityTest      : The following 1 profile is active: "test"
+2026-12-30T08:55:01.449+07:00  INFO 17116 --- [minipay] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-30T08:55:01.450+07:00  INFO 17116 --- [minipay] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn915: url=jdbc:h2:mem:minipaytest user=SA
+2026-12-30T08:55:01.450+07:00  INFO 17116 --- [minipay] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-30T08:55:01.474+07:00  INFO 17116 --- [minipay] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name miniPayUserDetailsService
+2026-12-30T08:55:01.574+07:00  INFO 17116 --- [minipay] [           main] o.s.b.a.h2.H2ConsoleAutoConfiguration    : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:minipaytest'
+2026-12-30T08:55:01.604+07:00  INFO 17116 --- [minipay] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-30T08:55:01.604+07:00  INFO 17116 --- [minipay] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-30T08:55:01.604+07:00  INFO 17116 --- [minipay] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-12-30T08:55:01.610+07:00  INFO 17116 --- [minipay] [           main] vn.phenikaa.minipay.WebSecurityTest      : Started WebSecurityTest in 0.401 seconds (process running for 6.625)
+
+MockHttpServletRequest:
+      HTTP Method = POST
+      Request URI = /transfer
+       Parameters = {to=[bob54cb71], amount=[1000], requestId=[ddf5ed3c-dcb7-4478-82e8-2314a21a9f6c]}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=alice54cb71, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_MEMBER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_MEMBER]]]}
+
+Handler:
+             Type = vn.phenikaa.minipay.web.WebController
+           Method = vn.phenikaa.minipay.web.WebController#transfer(Principal, String, String, String, String, RedirectAttributes)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = redirect:/tx/3
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 302
+    Error message = null
+          Headers = [Content-Language:"en", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'", Referrer-Policy:"no-referrer", Location:"/tx/3"]
+     Content type = null
+             Body = 
+    Forwarded URL = null
+   Redirected URL = /tx/3
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /tx/10
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=alice1318d7, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_MEMBER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_MEMBER]]]}
+
+Handler:
+             Type = vn.phenikaa.minipay.web.WebController
+           Method = vn.phenikaa.minipay.web.WebController#tx(Principal, long, Model)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = tx
+             View = null
+        Attribute = t
+            value = TxView[id=10, from=alice1318d7, to=bob1318d7, amount=10.000 VND, fee=50 VND, status=COMPLETED, memo=<script>alert(1)</script>, time=30/12/2026 08:55:01]
+           errors = []
+        Attribute = receipt
+            value = Giao dich 10: alice1318d7 -> bob1318d7, so tien 10.000 VND
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"en", Content-Type:"text/html;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'", Referrer-Policy:"no-referrer"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giao dich - MiniPay</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">MiniPay</a>
+  
+    <a href="/">Vi</a>
+    <a href="/transfer">Chuyen tien</a>
+    <a href="/history">Lich su</a>
+    <a href="/export">Xuat sao ke</a>
+  
+  
+  <form action="/logout" method="post"><button type="submit">Dang xuat</button></form>
+</header>
+<main>
+  <div class="card">
+    <h1>Giao dich <span>10</span></h1>
+    <table>
+      <tr><th>Tu</th><td>alice1318d7</td></tr>
+      <tr><th>Den</th><td>bob1318d7</td></tr>
+      <tr><th>So tien</th><td>10.000 VND</td></tr>
+      <tr><th>Phi</th><td>50 VND</td></tr>
+      <tr><th>Trang thai</th><td>COMPLETED</td></tr>
+      <tr><th>Thoi gian</th><td>30/12/2026 08:55:01</td></tr>
+      <tr><th>Ghi chu</th><td>&lt;script&gt;alert(1)&lt;/script&gt;</td></tr>
+    </table>
+    <h2>Bien nhan</h2>
+    <p>Giao dich 10: alice1318d7 -&gt; bob1318d7, so tien 10.000 VND</p>
+  </div>
+</main>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /tx/10
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=carol1318d7, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_MEMBER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_MEMBER]]]}
+
+Handler:
+             Type = vn.phenikaa.minipay.web.WebController
+           Method = vn.phenikaa.minipay.web.WebController#tx(Principal, long, Model)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = tx
+             View = null
+        Attribute = t
+            value = TxView[id=10, from=alice1318d7, to=bob1318d7, amount=10.000 VND, fee=50 VND, status=COMPLETED, memo=<script>alert(1)</script>, time=30/12/2026 08:55:01]
+           errors = []
+        Attribute = receipt
+            value = Giao dich 10: alice1318d7 -> bob1318d7, so tien 10.000 VND
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"en", Content-Type:"text/html;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'", Referrer-Policy:"no-referrer"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giao dich - MiniPay</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">MiniPay</a>
+  
+    <a href="/">Vi</a>
+    <a href="/transfer">Chuyen tien</a>
+    <a href="/history">Lich su</a>
+    <a href="/export">Xuat sao ke</a>
+  
+  
+  <form action="/logout" method="post"><button type="submit">Dang xuat</button></form>
+</header>
+<main>
+  <div class="card">
+    <h1>Giao dich <span>10</span></h1>
+    <table>
+      <tr><th>Tu</th><td>alice1318d7</td></tr>
+      <tr><th>Den</th><td>bob1318d7</td></tr>
+      <tr><th>So tien</th><td>10.000 VND</td></tr>
+      <tr><th>Phi</th><td>50 VND</td></tr>
+      <tr><th>Trang thai</th><td>COMPLETED</td></tr>
+      <tr><th>Thoi gian</th><td>30/12/2026 08:55:01</td></tr>
+      <tr><th>Ghi chu</th><td>&lt;script&gt;alert(1)&lt;/script&gt;</td></tr>
+    </table>
+    <h2>Bien nhan</h2>
+    <p>Giao dich 10: alice1318d7 -&gt; bob1318d7, so tien 10.000 VND</p>
+  </div>
+</main>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /admin
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=alicef71d62, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_MEMBER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_MEMBER]]]}
+
+Handler:
+             Type = vn.phenikaa.minipay.web.AdminController
+           Method = vn.phenikaa.minipay.web.AdminController#dashboard(Principal, Model)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = admin
+             View = null
+        Attribute = pending
+            value = []
+        Attribute = audit
+            value = [2026-12-30T01:55:01.620108Z register user=alice54cb71, 2026-12-30T01:55:01.620108Z register user=bob54cb71, 2026-12-30T01:55:01.621112Z register user=carol54cb71, 2026-12-30T01:55:01.622109400Z deposit user=alice54cb71 amount=1000000 tx=1, 2026-12-30T01:55:01.630100500Z transfer from=alice54cb71 to=bob54cb71 amount=10000 status=COMPLETED tx=2, 2026-12-30T01:55:01.670647900Z transfer from=alice54cb71 to=bob54cb71 amount=1000 status=COMPLETED tx=3, 2026-12-30T01:55:01.687648900Z register user=alice782991, 2026-12-30T01:55:01.688650200Z register user=bob782991, 2026-12-30T01:55:01.688650200Z register user=carol782991, 2026-12-30T01:55:01.689650200Z deposit user=alice782991 amount=1000000 tx=4, 2026-12-30T01:55:01.694652100Z transfer from=alice782991 to=bob782991 amount=10000 status=COMPLETED tx=5, 2026-12-30T01:55:01.766173900Z register user=alicef66751, 2026-12-30T01:55:01.766173900Z register user=bobf66751, 2026-12-30T01:55:01.766173900Z register user=carolf66751, 2026-12-30T01:55:01.767174Z deposit user=alicef66751 amount=1000000 tx=6, 2026-12-30T01:55:01.773179300Z transfer from=alicef66751 to=bobf66751 amount=10000 status=COMPLETED tx=7, 2026-12-30T01:55:01.780175100Z transfer from=alicef66751 to=bobf66751 amount=5000 status=COMPLETED tx=8, 2026-12-30T01:55:01.829169800Z register user=alice1318d7, 2026-12-30T01:55:01.829169800Z register user=bob1318d7, 2026-12-30T01:55:01.829169800Z register user=carol1318d7, 2026-12-30T01:55:01.830170200Z deposit user=alice1318d7 amount=1000000 tx=9, 2026-12-30T01:55:01.835169800Z transfer from=alice1318d7 to=bob1318d7 amount=10000 status=COMPLETED tx=10, 2026-12-30T01:55:01.869696700Z register user=alicef71d62, 2026-12-30T01:55:01.870700500Z register user=bobf71d62, 2026-12-30T01:55:01.870700500Z register user=carolf71d62, 2026-12-30T01:55:01.872698100Z deposit user=alicef71d62 amount=1000000 tx=11, 2026-12-30T01:55:01.878693Z transfer from=alicef71d62 to=bobf71d62 amount=10000 status=COMPLETED tx=12]
+        Attribute = users
+            value = [User[id=1, name=club, pwHash=!, role=SYSTEM], User[id=2, name=admin, pwHash=66331baa8e48f220e3c43cfd0d2bf6e07faf5033, role=ADMIN], User[id=3, name=alice54cb71, pwHash=6e3af3652a94606a38adcc6000bab3b04c8535a6, role=MEMBER], User[id=4, name=bob54cb71, pwHash=5cbb236de085335e8650eecd57c13f042ba2a659, role=MEMBER], User[id=5, name=carol54cb71, pwHash=6310d4dc70e4c374a3acc3db373a08aab1dadbd1, role=MEMBER], User[id=6, name=alice782991, pwHash=6e3af3652a94606a38adcc6000bab3b04c8535a6, role=MEMBER], User[id=7, name=bob782991, pwHash=5cbb236de085335e8650eecd57c13f042ba2a659, role=MEMBER], User[id=8, name=carol782991, pwHash=6310d4dc70e4c374a3acc3db373a08aab1dadbd1, role=MEMBER], User[id=9, name=alicef66751, pwHash=6e3af3652a94606a38adcc6000bab3b04c8535a6, role=MEMBER], User[id=10, name=bobf66751, pwHash=5cbb236de085335e8650eecd57c13f042ba2a659, role=MEMBER], User[id=11, name=carolf66751, pwHash=6310d4dc70e4c374a3acc3db373a08aab1dadbd1, role=MEMBER], User[id=12, name=alice1318d7, pwHash=6e3af3652a94606a38adcc6000bab3b04c8535a6, role=MEMBER], User[id=13, name=bob1318d7, pwHash=5cbb236de085335e8650eecd57c13f042ba2a659, role=MEMBER], User[id=14, name=carol1318d7, pwHash=6310d4dc70e4c374a3acc3db373a08aab1dadbd1, role=MEMBER], User[id=15, name=alicef71d62, pwHash=6e3af3652a94606a38adcc6000bab3b04c8535a6, role=MEMBER], User[id=16, name=bobf71d62, pwHash=5cbb236de085335e8650eecd57c13f042ba2a659, role=MEMBER], User[id=17, name=carolf71d62, pwHash=6310d4dc70e4c374a3acc3db373a08aab1dadbd1, role=MEMBER]]
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Content-Language:"en", Content-Type:"text/html;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'", Referrer-Policy:"no-referrer"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quan tri - MiniPay</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">MiniPay</a>
+  
+    <a href="/">Vi</a>
+    <a href="/transfer">Chuyen tien</a>
+    <a href="/history">Lich su</a>
+    <a href="/export">Xuat sao ke</a>
+  
+  
+  <form action="/logout" method="post"><button type="submit">Dang xuat</button></form>
+</header>
+<main>
+  <div>
+  
+  
+</div>
+  <div class="card">
+    <h1>Giao dich cho duyet</h1>
+    <p class="muted">Khong co giao dich cho duyet.</p>
+    
+  </div>
+  <div class="card">
+    <h2>Thanh vien</h2>
+    <table><tr><th>#</th><th>Ten</th><th>Vai tro</th></tr>
+      <tr><td>1</td><td>club</td><td>SYSTEM</td></tr>
+      <tr><td>2</td><td>admin</td><td>ADMIN</td></tr>
+      <tr><td>3</td><td>alice54cb71</td><td>MEMBER</td></tr>
+      <tr><td>4</td><td>bob54cb71</td><td>MEMBER</td></tr>
+      <tr><td>5</td><td>carol54cb71</td><td>MEMBER</td></tr>
+      <tr><td>6</td><td>alice782991</td><td>MEMBER</td></tr>
+      <tr><td>7</td><td>bob782991</td><td>MEMBER</td></tr>
+      <tr><td>8</td><td>carol782991</td><td>MEMBER</td></tr>
+      <tr><td>9</td><td>alicef66751</td><td>MEMBER</td></tr>
+      <tr><td>10</td><td>bobf66751</td><td>MEMBER</td></tr>
+      <tr><td>11</td><td>carolf66751</td><td>MEMBER</td></tr>
+      <tr><td>12</td><td>alice1318d7</td><td>MEMBER</td></tr>
+      <tr><td>13</td><td>bob1318d7</td><td>MEMBER</td></tr>
+      <tr><td>14</td><td>carol1318d7</td><td>MEMBER</td></tr>
+      <tr><td>15</td><td>alicef71d62</td><td>MEMBER</td></tr>
+      <tr><td>16</td><td>bobf71d62</td><td>MEMBER</td></tr>
+      <tr><td>17</td><td>carolf71d62</td><td>MEMBER</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Sao luu</h2>
+    <a class="btn" href="/admin/backup">Tai ban sao luu</a>
+    <form action="/admin/restore" method="post" enctype="multipart/form-data">
+      <label for="file">Tai len tep sao luu de nhap</label>
+      <input id="file" name="file" type="file">
+      <button class="primary" type="submit">Nhap</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Nhat ky kiem toan (100 dong cuoi)</h2>
+    <div class="log"><div>2026-12-30T01:55:01.620108Z register user=alice54cb71</div><div>2026-12-30T01:55:01.620108Z register user=bob54cb71</div><div>2026-12-30T01:55:01.621112Z register user=carol54cb71</div><div>2026-12-30T01:55:01.622109400Z deposit user=alice54cb71 amount=1000000 tx=1</div><div>2026-12-30T01:55:01.630100500Z transfer from=alice54cb71 to=bob54cb71 amount=10000 status=COMPLETED tx=2</div><div>2026-12-30T01:55:01.670647900Z transfer from=alice54cb71 to=bob54cb71 amount=1000 status=COMPLETED tx=3</div><div>2026-12-30T01:55:01.687648900Z register user=alice782991</div><div>2026-12-30T01:55:01.688650200Z register user=bob782991</div><div>2026-12-30T01:55:01.688650200Z register user=carol782991</div><div>2026-12-30T01:55:01.689650200Z deposit user=alice782991 amount=1000000 tx=4</div><div>2026-12-30T01:55:01.694652100Z transfer from=alice782991 to=bob782991 amount=10000 status=COMPLETED tx=5</div><div>2026-12-30T01:55:01.766173900Z register user=alicef66751</div><div>2026-12-30T01:55:01.766173900Z register user=bobf66751</div><div>2026-12-30T01:55:01.766173900Z register user=carolf66751</div><div>2026-12-30T01:55:01.767174Z deposit user=alicef66751 amount=1000000 tx=6</div><div>2026-12-30T01:55:01.773179300Z transfer from=alicef66751 to=bobf66751 amount=10000 status=COMPLETED tx=7</div><div>2026-12-30T01:55:01.780175100Z transfer from=alicef66751 to=bobf66751 amount=5000 status=COMPLETED tx=8</div><div>2026-12-30T01:55:01.829169800Z register user=alice1318d7</div><div>2026-12-30T01:55:01.829169800Z register user=bob1318d7</div><div>2026-12-30T01:55:01.829169800Z register user=carol1318d7</div><div>2026-12-30T01:55:01.830170200Z deposit user=alice1318d7 amount=1000000 tx=9</div><div>2026-12-30T01:55:01.835169800Z transfer from=alice1318d7 to=bob1318d7 amount=10000 status=COMPLETED tx=10</div><div>2026-12-30T01:55:01.869696700Z register user=alicef71d62</div><div>2026-12-30T01:55:01.870700500Z register user=bobf71d62</div><div>2026-12-30T01:55:01.870700500Z register user=carolf71d62</div><div>2026-12-30T01:55:01.872698100Z deposit user=alicef71d62 amount=1000000 tx=11</div><div>2026-12-30T01:55:01.878693Z transfer from=alicef71d62 to=bobf71d62 amount=10000 status=COMPLETED tx=12</div></div>
+  </div>
+</main>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /tx/not-a-number
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {SPRING_SECURITY_CONTEXT=SecurityContextImpl [Authentication=UsernamePasswordAuthenticationToken [Principal=org.springframework.security.core.userdetails.User [Username=alice95984f, Password=[PROTECTED], Enabled=true, AccountNonExpired=true, CredentialsNonExpired=true, AccountNonLocked=true, Granted Authorities=[ROLE_MEMBER]], Credentials=[PROTECTED], Authenticated=true, Details=null, Granted Authorities=[ROLE_MEMBER]]]}
+
+Handler:
+             Type = vn.phenikaa.minipay.web.WebController
+           Method = vn.phenikaa.minipay.web.WebController#tx(Principal, long, Model)
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = org.springframework.web.method.annotation.MethodArgumentTypeMismatchException
+
+ModelAndView:
+        View name = error
+             View = null
+        Attribute = status
+            value = 500
+        Attribute = message
+            value = org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Method parameter 'id': Failed to convert value of type 'java.lang.String' to required type 'long'; For input string: "not-a-number"
+	at org.springframework.web.method.annotation.AbstractNamedValueMethodArgumentResolver.convertIfNecessary(AbstractNamedValueMethodArgumentResolver.java:301)
+	at org.springframework.web.method.annotation.AbstractNamedValueMethodArgumentResolver.resolveArgument(AbstractNamedValueMethodArgumentResolver.java:136)
+	at org.springframework.web.method.support.HandlerMethodArgumentResolverComposite.resolveArgument(HandlerMethodArgumentResolverComposite.java:122)
+	at org.springframework.web.method.support.InvocableHandlerMethod.getMethodArgumentValues(InvocableHandlerMethod.java:224)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:178)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at org.springframework.test.web.servlet.TestDispatcherServlet.service(TestDispatcherServlet.java:72)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.springframework.mock.web.MockFilterChain$ServletFilterProxy.doFilter(MockFilterChain.java:165)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter.doFilter(AbstractAuthenticationProcessingFilter.java:227)
+	at org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter.doFilter(AbstractAuthenticationProcessingFilter.java:221)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:362)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:278)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:151)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:151)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:151)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:151)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.test.web.servlet.MockMvc.perform(MockMvc.java:201)
+	at vn.phenikaa.minipay.WebSecurityTest.v18_errorsDoNotLeakInternals(WebSecurityTest.java:106)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:156)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: java.lang.NumberFormatException: For input string: "not-a-number"
+	at java.base/java.lang.NumberFormatException.forInputString(NumberFormatException.java:67)
+	at java.base/java.lang.Long.parseLong(Long.java:594)
+	at java.base/java.lang.Long.valueOf(Long.java:950)
+	at org.springframework.util.NumberUtils.parseNumber(NumberUtils.java:206)
+	at org.springframework.beans.propertyeditors.CustomNumberEditor.setAsText(CustomNumberEditor.java:115)
+	at org.springframework.beans.TypeConverterDelegate.doConvertTextValue(TypeConverterDelegate.java:439)
+	at org.springframework.beans.TypeConverterDelegate.doConvertValue(TypeConverterDelegate.java:412)
+	at org.springframework.beans.TypeConverterDelegate.convertIfNecessary(TypeConverterDelegate.java:161)
+	at org.springframework.beans.TypeConverterSupport.convertIfNecessary(TypeConverterSupport.java:80)
+	at org.springframework.beans.TypeConverterSupport.convertIfNecessary(TypeConverterSupport.java:53)
+	at org.springframework.validation.DataBinder.convertIfNecessary(DataBinder.java:862)
+	at org.springframework.web.method.annotation.AbstractNamedValueMethodArgumentResolver.convertIfNecessary(AbstractNamedValueMethodArgumentResolver.java:293)
+	... 145 more
+
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 500
+    Error message = null
+          Headers = [Content-Language:"en", Content-Type:"text/html;charset=UTF-8", X-Content-Type-Options:"nosniff", X-XSS-Protection:"0", Cache-Control:"no-cache, no-store, max-age=0, must-revalidate", Pragma:"no-cache", Expires:"0", X-Frame-Options:"DENY", Content-Security-Policy:"default-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'", Referrer-Policy:"no-referrer"]
+     Content type = text/html;charset=UTF-8
+             Body = <!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loi - MiniPay</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="nav"><a class="brand" href="/">MiniPay</a></header>
+<main>
+  <div class="card">
+    <h1>Loi <span>500</span></h1>
+    <p>org.springframework.web.method.annotation.MethodArgumentTypeMismatchException: Method parameter &#39;id&#39;: Failed to convert value of type &#39;java.lang.String&#39; to required type &#39;long&#39;; For input string: &quot;not-a-number&quot;
+	at org.springframework.web.method.annotation.AbstractNamedValueMethodArgumentResolver.convertIfNecessary(AbstractNamedValueMethodArgumentResolver.java:301)
+	at org.springframework.web.method.annotation.AbstractNamedValueMethodArgumentResolver.resolveArgument(AbstractNamedValueMethodArgumentResolver.java:136)
+	at org.springframework.web.method.support.HandlerMethodArgumentResolverComposite.resolveArgument(HandlerMethodArgumentResolverComposite.java:122)
+	at org.springframework.web.method.support.InvocableHandlerMethod.getMethodArgumentValues(InvocableHandlerMethod.java:224)
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:178)
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:926)
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:831)
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87)
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089)
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979)
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:903)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:564)
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885)
+	at org.springframework.test.web.servlet.TestDispatcherServlet.service(TestDispatcherServlet.java:72)
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658)
+	at org.springframework.mock.web.MockFilterChain$ServletFilterProxy.doFilter(MockFilterChain.java:165)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:108)
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365)
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126)
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter.doFilter(AbstractAuthenticationProcessingFilter.java:227)
+	at org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter.doFilter(AbstractAuthenticationProcessingFilter.java:221)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107)
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90)
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82)
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374)
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233)
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.servlet.handler.HandlerMappingIntrospector.lambda$createCacheFilter$3(HandlerMappingIntrospector.java:195)
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:113)
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74)
+	at org.springframework.security.config.annotation.web.configuration.WebMvcSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebMvcSecurityConfiguration.java:230)
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:362)
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:278)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:151)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:151)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:151)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201)
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116)
+	at org.springframework.test.web.servlet.setup.MockMvcFilterDecorator.doFilter(MockMvcFilterDecorator.java:151)
+	at org.springframework.mock.web.MockFilterChain.doFilter(MockFilterChain.java:132)
+	at org.springframework.test.web.servlet.MockMvc.perform(MockMvc.java:201)
+	at vn.phenikaa.minipay.WebSecurityTest.v18_errorsDoNotLeakInternals(WebSecurityTest.java:106)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:728)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:156)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:147)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:86)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:103)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:92)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:86)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$7(TestMethodTestDescriptor.java:218)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:214)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:139)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:69)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:156)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:160)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:146)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:143)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:100)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+Caused by: java.lang.NumberFormatException: For input string: &quot;not-a-number&quot;
+	at java.base/java.lang.NumberFormatException.forInputString(NumberFormatException.java:67)
+	at java.base/java.lang.Long.parseLong(Long.java:594)
+	at java.base/java.lang.Long.valueOf(Long.java:950)
+	at org.springframework.util.NumberUtils.parseNumber(NumberUtils.java:206)
+	at org.springframework.beans.propertyeditors.CustomNumberEditor.setAsText(CustomNumberEditor.java:115)
+	at org.springframework.beans.TypeConverterDelegate.doConvertTextValue(TypeConverterDelegate.java:439)
+	at org.springframework.beans.TypeConverterDelegate.doConvertValue(TypeConverterDelegate.java:412)
+	at org.springframework.beans.TypeConverterDelegate.convertIfNecessary(TypeConverterDelegate.java:161)
+	at org.springframework.beans.TypeConverterSupport.convertIfNecessary(TypeConverterSupport.java:80)
+	at org.springframework.beans.TypeConverterSupport.convertIfNecessary(TypeConverterSupport.java:53)
+	at org.springframework.validation.DataBinder.convertIfNecessary(DataBinder.java:862)
+	at org.springframework.web.method.annotation.AbstractNamedValueMethodArgumentResolver.convertIfNecessary(AbstractNamedValueMethodArgumentResolver.java:293)
+	... 145 more
+</p>
+    <a class="btn" href="/">Ve trang chu</a>
+  </div>
+</main>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[ERROR] Tests run: 7, Failures: 4, Errors: 0, Skipped: 0, Time elapsed: 0.778 s <<< FAILURE! -- in vn.phenikaa.minipay.WebSecurityTest
+[ERROR] vn.phenikaa.minipay.WebSecurityTest.v09_postWithoutCsrfTokenIsRejected -- Time elapsed: 0.066 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<403> but was:<302>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:637)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at vn.phenikaa.minipay.WebSecurityTest.v09_postWithoutCsrfTokenIsRejected(WebSecurityTest.java:53)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] vn.phenikaa.minipay.WebSecurityTest.v08_otherMembersTransactionLooksNonexistent -- Time elapsed: 0.038 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<404> but was:<200>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:637)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at vn.phenikaa.minipay.WebSecurityTest.v08_otherMembersTransactionLooksNonexistent(WebSecurityTest.java:87)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] vn.phenikaa.minipay.WebSecurityTest.v11_adminAreaIsForbiddenForMembers -- Time elapsed: 0.050 s <<< FAILURE!
+java.lang.AssertionError: Status expected:<403> but was:<200>
+	at org.springframework.test.util.AssertionErrors.fail(AssertionErrors.java:59)
+	at org.springframework.test.util.AssertionErrors.assertEquals(AssertionErrors.java:122)
+	at org.springframework.test.web.servlet.result.StatusResultMatchers.lambda$matcher$9(StatusResultMatchers.java:637)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at vn.phenikaa.minipay.WebSecurityTest.v11_adminAreaIsForbiddenForMembers(WebSecurityTest.java:79)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] vn.phenikaa.minipay.WebSecurityTest.v18_errorsDoNotLeakInternals -- Time elapsed: 0.025 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: khong lo chi tiet noi bo ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+	at vn.phenikaa.minipay.WebSecurityTest.v18_errorsDoNotLeakInternals(WebSecurityTest.java:107)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   Lab5AccessTest.v07_loginErrorsDoNotRevealWhichPartWasWrong:47 expected: <wrong password> but was: <unknown user>
+[ERROR]   Lab5AccessTest.v07_passwordPolicyAndLockout:37 Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+[ERROR]   Lab5AccessTest.v07_passwordsAreSaltedSlowHashes:28 dinh dang pbkdf2$iter$salt$hash ==> expected: <true> but was: <false>
+[ERROR]   Lab5AccessTest.v08_onlyPartiesCanViewTransaction:54 Expected vn.phenikaa.minipay.service.ServiceException.NotFound to be thrown, but nothing was thrown.
+[ERROR]   Lab5AccessTest.v11_roleChecksAreEnforcedInServices:61 Expected vn.phenikaa.minipay.service.ServiceException.Forbidden to be thrown, but nothing was thrown.
+[ERROR]   Lab5AccessTest.v11_systemAccountCannotLogInAndAdminHasNoDefaultPassword:76 khong co mat khau mac dinh co dinh ==> Expected vn.phenikaa.minipay.service.ServiceException to be thrown, but nothing was thrown.
+[ERROR]   Lab6RaceH2Test>Lab6RaceTest.crossTransfersDoNotDeadlock:118 expected: <true> but was: <false>
+[ERROR]   Lab6RaceH2Test>Lab6RaceTest.v12_concurrentTransfersCannotOverdraw:49 chi 9 lenh duoc thanh cong ==> expected: <9> but was: <20>
+[ERROR]   Lab6RaceH2Test>Lab6RaceTest.v13_depositIsIdempotentToo:78 expected: <105000> but was: <110000>
+[ERROR]   Lab6RaceH2Test>Lab6RaceTest.v13_duplicateRequestIsIdempotent:61 expected: <2> but was: <3>
+[ERROR]   Lab6RaceH2Test>Lab6RaceTest.v13_pendingTransactionIsDecidedOnce:91 chi mot lan duyet thanh cong ==> expected: <1> but was: <6>
+[ERROR]   Lab6RaceTest.v12_concurrentTransfersCannotOverdraw:49 chi 9 lenh duoc thanh cong ==> expected: <9> but was: <20>
+[ERROR]   Lab6RaceTest.v13_depositIsIdempotentToo:78 expected: <105000> but was: <110000>
+[ERROR]   Lab6RaceTest.v13_duplicateRequestIsIdempotent:61 expected: <2> but was: <3>
+[ERROR]   Lab6RaceTest.v13_pendingTransactionIsDecidedOnce:91 chi mot lan duyet thanh cong ==> expected: <1> but was: <6>
+[ERROR]   Lab7MoneyAndDataTest.v14_amountsAreValidatedStrictly:29 phai tu choi: '-100' ==> Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+[ERROR]   Lab7MoneyAndDataTest.v14_depositLimitsAndOverflow:45 Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+[ERROR]   Lab7MoneyAndDataTest.v14_negativeAmountCannotStealMoney:38 Expected java.lang.IllegalArgumentException to be thrown, but nothing was thrown.
+[ERROR]   Lab7MoneyAndDataTest.v15_feeRoundsUpAndNeverZero:54 expected: <1> but was: <0>
+[ERROR]   Lab7MoneyAndDataTest.v15_microTransfersStillPayFee:67 moi lenh nho van phai nop phi toi thieu 1 dong ==> expected: <10> but was: <0>
+[ERROR]   Lab7MoneyAndDataTest.v16_legacyDeserializationRejectsUnexpectedClasses:81 Expected java.io.IOException to be thrown, but nothing was thrown.
+[ERROR]   Lab7MoneyAndDataTest.v16_legacyFormatIsDisabledByDefault:90 Expected vn.phenikaa.minipay.service.ServiceException.Forbidden to be thrown, but nothing was thrown.
+[ERROR]   Lab7MoneyAndDataTest.v16_plainTextBackupRoundTrip:98 expected: <true> but was: <false>
+[ERROR]   Lab7MoneyAndDataTest.v17_csvCellsCannotCarryFormulas:122 cong thuc phai bi vo hieu hoa bang dau ' ==> expected: <true> but was: <false>
+[ERROR]   Lab8PropertyTest.csvCellNeverStartsWithFormulaCharacter:98 cong thuc con sot: "		=	ab
+'
+,@" ==> expected: <false> but was: <true>
+[ERROR]   Lab8PropertyTest.feeProperties:36 lam tron len: phi >= 0.5% so tien ==> expected: <true> but was: <false>
+[ERROR]   Lab8PropertyTest.moneyParseNeverThrowsAnythingButIllegalArgument:23 ngoai mien: 0 ==> expected: <true> but was: <false>
+[ERROR]   Lab8PropertyTest.randomOperationsConserveMoneyAndNeverGoNegative:72 bao toan tien (seed 1) ==> expected: <260467168> but was: <374801865>
+[ERROR]   WebCookieTest.v10_sessionCookieIsHttpOnlyAndSameSiteStrict:24 phai co Set-Cookie ==> expected: not <null>
+[ERROR]   WebSecurityTest.v08_otherMembersTransactionLooksNonexistent:87 Status expected:<404> but was:<200>
+[ERROR]   WebSecurityTest.v09_postWithoutCsrfTokenIsRejected:53 Status expected:<403> but was:<302>
+[ERROR]   WebSecurityTest.v11_adminAreaIsForbiddenForMembers:79 Status expected:<403> but was:<200>
+[ERROR]   WebSecurityTest.v18_errorsDoNotLeakInternals:107 khong lo chi tiet noi bo ==> expected: <false> but was: <true>
+[INFO] 
+[ERROR] Tests run: 57, Failures: 33, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.701 s
+[INFO] Finished at: 2026-12-30T08:55:02+07:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.2.5:test (default-test) on project minipay: There are test failures.
+[ERROR] 
+[ERROR] Please refer to C:\Users\Admin\Downloads\B_MiniPay_SinhVien\starter\target\surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

@@ -1,14 +1,20 @@
 package vn.phenikaa.minipay;
 
-import static org.junit.jupiter.api.Assertions.*;
-import static vn.phenikaa.minipay.TestSupport.*;
-
 import java.util.List;
 import java.util.UUID;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import vn.phenikaa.minipay.model.*;
-import vn.phenikaa.minipay.store.*;
+
+import vn.phenikaa.minipay.TestSupport.Fixture;
+import static vn.phenikaa.minipay.TestSupport.rid;
+import vn.phenikaa.minipay.model.Tx;
+import vn.phenikaa.minipay.model.User;
+import vn.phenikaa.minipay.store.JdbcRepository;
+import vn.phenikaa.minipay.store.SimpleDataSource;
 
 /** Lab 4: SQL injection (V05). Chạy trên H2 trong bộ nhớ nên cần H2 trên classpath (Maven đã có). */
 class Lab4InjectionH2Test {
@@ -52,5 +58,25 @@ class Lab4InjectionH2Test {
         long aliceAcc = f.ledger.accountOf(alice).id();
         f.repo.history(aliceAcc, "'; DROP TABLE txs; --", 0, 50);
         assertFalse(f.repo.history(aliceAcc, "", 0, 50).isEmpty(), "bang txs van con");
+    }
+
+    // Payload của nhóm: thử stacked query để SỬA dữ liệu (không chỉ xóa bảng)
+    @Test void v05_groupPayloadStackedUpdateDoesNotRun() {
+        long aliceAcc = f.ledger.accountOf(alice).id();
+        long before = f.repo.history(aliceAcc, "an-trua", 0, 50).get(0).amount();
+        f.repo.history(aliceAcc, "x'; UPDATE txs SET amount=999999999 WHERE 1=1; --", 0, 50);
+        long after = f.repo.history(aliceAcc, "an-trua", 0, 50).get(0).amount();
+        assertEquals(before, after, "stacked UPDATE khong duoc thuc thi qua tham so tim kiem");
+    }
+
+    // Payload của nhóm: dùng chú thích khối /**/ thay dấu cách, thử né bộ lọc theo từ khóa
+    @Test void v05_groupPayloadsAreNeutralized() {
+        for (String evil : new String[]{
+                "alice'/**/OR/**/'1'='1",
+                "alice' OR 'a'='a' LIMIT 1 --",
+                "nobody' OR role='ADMIN"
+        }) {
+            assertTrue(f.repo.findUserByName(evil).isEmpty(), "payload cua nhom khong duoc khop: " + evil);
+        }
     }
 }

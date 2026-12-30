@@ -1,22 +1,27 @@
 package vn.phenikaa.minipay;
 
-import static org.junit.jupiter.api.Assertions.*;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-
 import java.util.UUID;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
-import vn.phenikaa.minipay.model.*;
-import vn.phenikaa.minipay.service.*;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+
+import vn.phenikaa.minipay.model.Tx;
+import vn.phenikaa.minipay.model.User;
+import vn.phenikaa.minipay.service.AuthService;
+import vn.phenikaa.minipay.service.LedgerService;
 import vn.phenikaa.minipay.web.MiniPayApplication;
 
 /** Lab 4–5: kiểm thử lớp web (XSS V06, CSRF V09, phân quyền V11, IDOR V08, tiêu đề an toàn V10, lỗi V18). */
@@ -58,6 +63,15 @@ class WebSecurityTest {
         assertTrue(html.contains("&lt;script&gt;"));
         String q = mvc.perform(get("/history").with(as(alice)).param("q", "<img src=x onerror=alert(1)>")).andReturn().getResponse().getContentAsString();
         assertFalse(q.contains("<img src=x onerror"), "tu khoa tim kiem phai duoc ma hoa");
+    }
+
+    // Payload cua nhom: vector XSS khac - <svg onload> thay vi <script> hay <img onerror>
+    @Test void v06_groupPayloadSvgOnloadIsEscaped() throws Exception {
+        ledger.transfer(alice, bob.name(), "5000", "<svg onload=alert(1)>", UUID.randomUUID().toString());
+        MvcResult r = mvc.perform(get("/history").with(as(alice))).andReturn();
+        String html = r.getResponse().getContentAsString();
+        assertFalse(html.contains("<svg onload"), "the svg onload phai duoc ma hoa");
+        assertTrue(html.contains("&lt;svg"));
     }
 
     // V11 — CWE-862
